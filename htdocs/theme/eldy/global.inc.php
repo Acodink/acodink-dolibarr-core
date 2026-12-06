@@ -231,55 +231,81 @@ if (getDolGlobalInt('THEME_DARKMODEENABLED')) {
 		print "@media not print {";
 	}
 	print ":root {
-	            --colorbackhmenu1: #3d3e40;
-	            --colorbackvmenu1: #2b2c2e;
-	            --colorbacktitle1: #3b3c3e;
-	            --colorbacktabcard1: #1d1e20;				/* Must be same than colorbackbody */
-	            --colorbacktabactive: rgb(220,220,220);
-	            --colorbacklineimpair1: #38393d;
-	            --colorbacklineimpair2: #2b2d2f;
-	            --colorbacklinepair1: #38393d;
-	            --colorbacklinepair2: #2b2d2f;
-	            --colorbacklinepairhover: #2b2d2f;
-	            --colorbacklinepairchecked: #0e5ccd;
-	            --colorbackbody: #1d1e20;
-				--colorbackmobilemenu: #080808;
-				--colorbackgrey: #0f0f0f;
-	            --tooltipbgcolor: #2b2d2f;
-	            --colortexttitlenotab: rgb(220,220,220);
-	            --colortexttitlenotab2: rgb(220,220,220);
-	            --colortexttitle: rgb(220,220,220);
-	            --colortext: rgb(220,220,220);
-	            --colortextlink: #4390dc;
-	            --colortexttitlelink: #4390dc;
-	            --colortextbackhmenu: rgb(220,220,220);
-	            --colortextbackvmenu: rgb(220,220,220);
-				--tooltipfontcolor : rgb(220,220,220);
-	            --listetotal: rgb(245, 83, 158);
-	            --inputbackgroundcolor: rgb(70, 70, 70);
-				--inputbackgroundcolordisabled: rgb(60, 60, 60);
-				--inputcolordisabled: rgb(140, 140, 140);
-	            --inputbordercolor: rgb(220,220,220);
-	            --oddevencolor: rgb(220,220,220);
-	            --colorboxstatsborder: rgb(65,100,138);
-	            --dolgraphbg: #1d1e20;
-	            --fieldrequiredcolor: #fff;
-	            --colortextbacktab: rgb(220,220,220);
-	            --colorboxiconbg: rgb(36,38,39);
-	            --refidnocolor: rgb(220,220,220);
-	            --tableforfieldcolor:rgb(220,220,220);
-	            --amountremaintopaycolor:rgb(252,84,91);
-	            --amountpaymentcomplete:rgb(101,184,77);
-	            --amountremaintopaybackcolor:rgb(245,130,46);
-				--infoboxmoduleenabledbgcolor : linear-gradient(0.4turn, #000, #000, #000, #274231);
-				--tablevalidbgcolor: rgb(80, 64, 33);
-				--colorblack: #fff;
-				--colorwhite: #000;
-				--colorwhitelight: #333;
-	      }
+	            /* ACODINK Dark v1.1 - Paleta corporativa */
+			color-scheme: dark;
+			--colortextlink-h: 158;
+			--colortextlink-s: 64%;
+			--colortextlink-l: 52%;
+
+			/* Fondos y navegación */
+			--colorbackhmenu1: #151A20;
+			--colorbackvmenu1: #151A20;
+			--colorbacktitle1: #1B222A;
+
+			/* ACODINK Dark - Divisores y bordes */
+--colortopbordertitle1: #2B343E;
+			--colorbacktabcard1: #101418;
+			--colorbacktabactive: #E8EDF3;
+			--colorbackbody: #101418;
+			--colorbackmobilemenu: #151A20;
+			--colorbackgrey: #151A20;
+
+			/* Tablas y estados interactivos */
+			--colorbacklineimpair1: #1B222A;
+			--colorbacklineimpair2: #151A20;
+			--colorbacklinepair1: #1B222A;
+			--colorbacklinepair2: #151A20;
+			--colorbacklinepairhover: #242D36;
+			--colorbacklinepairchecked: #19392F;
+
+			/* Tipografía y enlaces */
+			--colortexttitlenotab: #E8EDF3;
+			--colortexttitlenotab2: #34D399;
+			--colortexttitle: #E8EDF3;
+			--colortext: #E8EDF3;
+			--colortextlink: #34D399;
+			--colortexttitlelink: #34D399;
+			--colortextbackhmenu: #E8EDF3;
+			--colortextbackvmenu: #E8EDF3;
+			--colortextbacktab: #E8EDF3;
+			--listetotal: #34D399;
+			--oddevencolor: #E8EDF3;
+			--refidnocolor: #9BA8B7;
+			--tableforfieldcolor: #9BA8B7;
+
+			/* Formularios */
+			--inputbackgroundcolor: #1B222A;
+			--inputbackgroundcolordisabled: #151A20;
+			--inputcolordisabled: #64748B;
+			--inputbordercolor: #2B343E;
+			--fieldrequiredcolor: #E8EDF3;
+
+			/* Componentes */
+			--tooltipbgcolor: #242D36;
+			--tooltipfontcolor: #E8EDF3;
+			--colorboxstatsborder: #2B343E;
+			--colorboxiconbg: #19392F;
+			--dolgraphbg: #101418;
+
+			/* Estados financieros */
+			--amountremaintopaycolor: #F87171;
+			--amountpaymentcomplete: #34D399;
+			--amountremaintopaybackcolor: #452C20;
+			--tablevalidbgcolor: #3D321B;
+
+			/* Colores auxiliares */
+			--colorblack: #E8EDF3;
+			--colorwhite: #101418;
+			--colorwhitelight: #242D36;
+			--infoboxmoduleenabledbgcolor: linear-gradient(135deg, #1B222A, #19392F);
+			--colorbacklinebreak: #2B343E;
+			--colortopbordertitle1: #2B343E;
+			--productlinestockod: #34D399;
+			--productlinestocktoolow: #FBBF24;
+		}
 
 		body, button {
-			color: #bbb;
+			color: #E8EDF3;
 		}\n
 	}\n";
 }
@@ -404,7 +430,7 @@ div.tabBar input:not(.pageplusone), div.tabBar input.flat:not(.pageplusone), div
 {
 	border<?php echo getDolGlobalString('THEME_SHOW_BORDER_ON_INPUT') ? '' : '-bottom'; ?>: solid 1px var(--inputbordercolor);
 	<?php if (getDolGlobalString('THEME_ADD_BACKGROUND_ON_INPUT')) { ?>
-		background-color: #f8f8fa;
+		background-color: var(--inputbackgroundcolor);
 		border-bottom-left-radius: 0;
 		border-bottom-right-radius: 0;
 	<?php } ?>
@@ -2685,7 +2711,7 @@ if (getDolGlobalInt('THEME_DARKMODEENABLED')) {
 		print "@media not print {\n";
 	} ?>
 	.side-nav-vert {
-		border-bottom: 1px solid #888;
+		border-bottom: 1px solid #2B343E;
 	}
 	<?php
 	print "}\n";
@@ -2700,9 +2726,9 @@ if (getDolGlobalInt('THEME_DARKMODEENABLED')) {
 <?php } else { ?>
 	display: table-cell;
 <?php } ?>
-	border-<?php echo $right; ?>: 1px solid #F0F0F0;
-	border-bottom: 1px solid #F0F0F0;
-	box-shadow: 3px 0 6px -2px #eee;
+	border-<?php echo $right; ?>: 1px solid #2B343E;
+	border-bottom: 1px solid #2B343E;
+	box-shadow: none;
 	background: var(--colorbackvmenu1);
 	transition: left 0.5s ease;
 }
@@ -2754,7 +2780,7 @@ div.blockvmenupair, div.blockvmenuimpair {
 	border-top: none !important;
 	border-left: none !important;
 	border-right: none !important;
-	border-bottom: 1px solid #eaeaea;
+	border-bottom: 0;
 	padding-left: 0 !important;
 }
 div.blockvmenuend, div.blockvmenubookmarks {
@@ -3354,7 +3380,7 @@ li.tmenusel::after, li.tmenu:hover::after{
 	height: 0;
 	border-style: solid;
 	border-width: 0px 6px 5px 6px;
-	border-color:  transparent transparent #ffffff transparent;
+	border-color: transparent transparent #34D399 transparent;
 }
 
 .tmenuend .tmenuleft { width: 0px; }
@@ -5894,14 +5920,24 @@ div.boximport {
 .product_line_stock_ok { color: var(--productlinestockok); }
 .product_line_stock_too_low { color: var(--productlinestocktoolow); }
 
-.fieldrequired { font-weight: bold; color: var(--fieldrequiredcolor) !important; }
-#tablesubscribe .fieldrequired {
-	font-weight: inherit !important;
-	color: inherit !important;
+/* ==========================================================
+   ACODINK DARK - Campos obligatorios
+   ========================================================== */
+
+.fieldrequired {
+    font-weight: 600;
+    color: var(--fieldrequiredcolor) !important;
+}
+
+.fieldrequired::after {
+    content: " *";
+    color: #F87171;
+    font-weight: 700;
+    margin-inline-start: 3px;
 }
 #tablesubscribe .fieldrequired:after {
 	content: " *";
-	color: #660000;
+	color: #F87171;
 	font-weight: bold;
 }
 
@@ -9742,4 +9778,44 @@ div.flot-text .flot-tick-label .tickLabel, .fa-color-unset {
 	-moz-user-select: none; /* Old versions of Firefox */
 	-ms-user-select: none; /* Internet Explorer/Edge */
 	user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+}
+
+
+/* ACODINK Dark v1.1 — refinamientos de interfaz en pantalla.
+ * Conserva geometría nativa, navegación móvil y estilos de impresión. */
+@media screen {
+  body { line-height: 1.5; }
+  .side-nav-vert { border-bottom: 1px solid #2B343E; }
+  .side-nav { box-shadow: none; border-color: #2B343E; }
+  .vmenu div.blockvmenufirst, .vmenu div.blockvmenulogo,
+  .vmenu div.blockvmenusearchphone, .vmenu div.blockvmenubookmarks { border-top: 0; }
+  div.blockvmenupair, div.blockvmenuimpair { border-bottom: 0; padding-block: 7px; }
+  .blockvmenu .menu_titre { padding-block: 7px; }
+  .menu_contenu { padding-block: 5px; }
+  .side-nav a.vmenu, .side-nav a.vsmenu { font-size: 14px; text-decoration: none; border-radius: 8px; }
+  .side-nav a.vmenu:hover, .side-nav a.vsmenu:hover { color: #34D399; background: #19392F; }
+  .side-nav a.vmenu .fas, .side-nav a.vmenu .far,
+  .side-nav .menu_titre .fas, .side-nav .menu_titre .far { color: #34D399; }
+  #id-top .tmenuimage, #id-top .mainmenu::before { color: #34D399; }
+  #id-top li.tmenusel, #id-top li.tmenu:hover { background: #19392F; border-radius: 8px 8px 0 0; }
+  #id-top .mainmenuaspan { font-weight: 500; }
+  section.setupsection, .divsection { border: 1px solid #2B343E; border-radius: 12px; background: #1B222A; box-shadow: none; }
+  section.setupsection:hover { box-shadow: none; border-color: #475569; }
+  div.info, div.warning, div.error, div.green, div.neutral, section.neutral { border-radius: 8px; }
+  .warning { color: #FBBF24 !important; }
+  div.warning, section.warning { background: #30291B; border-color: #FBBF24; }
+  .error { color: #FCA5A5 !important; }
+  div.error { background: #382126; border-color: #F87171; }
+  .green { color: #34D399 !important; }
+  div.green, section.green { background: #19392F; }
+  div.info { background: #192D40; color: #BFDBFE; border-color: #60A5FA; }
+  .neutral { color: #E8EDF3 !important; }
+  div.neutral, section.neutral { background: #1B222A; }
+  input[type=checkbox], input[type=radio] { accent-color: #34D399; }
+  input:-webkit-autofill { -webkit-box-shadow: 0 0 0 50px #1B222A inset; -webkit-text-fill-color: #E8EDF3; }
+  .divadvancedsearchfieldcompinput { background: #1B222A; }
+  .button:not(.bordertransp):not(.buttonpayment), .buttonCancel:not(.bordertransp):not(.buttonpayment), .buttonDelete:not(.bordertransp):not(.buttonpayment) { background-image: none; border-radius: 8px; text-transform: none; font-weight: 600; }
+  #mainbody .buttonCancel:not(.bordertransp):not(.buttonpayment) { background: #242D36; color: #E8EDF3; border-color: #475569; }
+  #mainbody .buttonDelete:not(.bordertransp):not(.buttonpayment) { background: #F87171; color: #101418; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #34D399; outline-offset: 2px; }
 }

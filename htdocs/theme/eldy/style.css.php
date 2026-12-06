@@ -173,7 +173,13 @@ if (GETPOST('lang', 'aZ09')) {
 if (GETPOSTISSET('THEME_DARKMODEENABLED')) {
 	$conf->global->THEME_DARKMODEENABLED = GETPOSTINT('THEME_DARKMODEENABLED'); // If darkmode was forced on URL
 }
+// ============================================================
+// ACODINK BUSINESS SUITE
+// Enterprise UI - ACODINK Dark v1.0
+// ============================================================
 
+// Forzar el modo oscuro como identidad visual corporativa.
+$conf->global->THEME_DARKMODEENABLED = 2;
 $langs->load("main", 0, 1);
 $right = ($langs->trans("DIRECTION") == 'rtl' ? 'left' : 'right');
 $left = ($langs->trans("DIRECTION") == 'rtl' ? 'right' : 'left');
@@ -190,7 +196,8 @@ if (getDolGlobalString('MAIN_OVERWRITE_THEME_RES')) {
 //$fontlist='helvetica, verdana, arial, sans-serif';
 //$fontlist='"open sans", "Helvetica Neue", Helvetica, Arial, sans-serif';
 
-$fontlist = 'arial,tahoma,verdana,helvetica';
+// ACODINK: tipografía de sistema, sin dependencias externas.
+$fontlist = 'Inter, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
 if (getDolGlobalString('THEME_FONT_FAMILY')) {
 	$fontlist = getDolGlobalString('THEME_FONT_FAMILY').', '.$fontlist;
 }

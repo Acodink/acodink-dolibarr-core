@@ -70,13 +70,14 @@ if (getDolGlobalInt('THEME_DARKMODEENABLED')) {
 	print "
       :root {
 
-            --btncolortext: ;
-            --btncolorbg: rgb(26,27,27);
-            --btncolorborderhover: #ffffff;
-            --btncolorborder: #2b2c2e;
-            --butactiondeletebg: rgb(252,84,91);
-			--butactionbg: rgb(173,140,79);
-			--textbutaction: rgb(255,255,255);
+            --btncolortext: #E8EDF3;
+            --btncolorbg: #1B222A;
+            --btncolorborderhover: #34D399;
+            --btncolorborder: #2B343E;
+            --butactiondeletebg: #F87171;
+            --butactioncancelbg: #242D36;
+			--butactionbg: #34D399;
+			--textbutaction: #101418;
 
       }\n";
 	print "}";
@@ -123,7 +124,7 @@ span.butAction, span.butActionDelete {
 	/* background: rgb(230, 232, 239); */
 }
 .butActionRefused, .butAction, .butActionDelete {
-	border-radius: 3px;
+	border-radius: 8px;
 }
 :not(.center) > .butActionRefused:last-child, :not(.center) > .butAction:last-child, :not(.center) > .butActionDelete:last-child {
 	margin-<?php echo $right; ?>: 0px !important;
@@ -132,8 +133,8 @@ span.butAction, span.butActionDelete {
 .divButAction
  {
 	text-decoration: none;
-	text-transform: uppercase;
-	font-weight: bold;
+	text-transform: none;
+	font-weight: 600;
 
 	margin: 0em <?php echo($dol_optimize_smallscreen ? '0.6' : '1'); ?>em;
 	padding: 0.6em <?php echo($dol_optimize_smallscreen ? '0.6' : '0.7'); ?>em;

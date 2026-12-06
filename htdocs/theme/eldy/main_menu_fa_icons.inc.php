@@ -80,14 +80,32 @@ div.mainmenu.generic4::before {
 
 /* Define color of some picto */
 
-.fa-phone, .fa-mobile-alt, .fa-fax {
-	opacity: 0.7;
-	color: #440;
+/* Telefonía y comunicaciones */
+
+.fa-phone,
+.fa-mobile-alt,
+.fa-fax {
+    color: #34D399;
 }
-.fa-at, .fa-external-link-alt, .fa-share-alt {
-	opacity: 0.7;
-	color: #304;
+/* Correo electrónico y enlaces */
+
+.fa-at,
+.fa-envelope,
+.fa-external-link-alt,
+.fa-share-alt {
+    color: #34D399;
 }
+
+
+/* Localización e información geográfica */
+
+.fa-globe,
+.fa-map-marker-alt,
+.fa-map-marked-alt {
+    color: #34D399;
+}
+
+
 .fa-trash {
 	color: #666;
 }
@@ -136,7 +154,7 @@ div.mainmenu.generic4::before {
 .tmenu span.fas, .tmenu span.far {
 	<?php
 	if (!getDolGlobalString('THEME_MENU_COLORLOGO')) {
-		echo "color: unset !important;";
+		echo "color: #34D399 !important;"; // ACODINK: iconos de navegación
 	}
 	?>;
 	line-height: 28px;
