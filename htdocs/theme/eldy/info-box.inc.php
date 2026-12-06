@@ -754,3 +754,210 @@ a.vmenu span, span.vmenu, span.vmenu span {
 	}
 	*/
 }
+
+
+/* ==========================================================
+   ACODINK DARK v1.3 - Enterprise Dashboard
+   Scoped to dashboard; preserve module and Kanban styles.
+   ========================================================== */
+.opened-dash-board-wrap .info-box {
+    box-sizing: border-box;
+    background: #1B222A;
+    border: 1px solid #2B343E;
+    border-radius: 12px;
+    min-height: 120px;
+    box-shadow: none;
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+.opened-dash-board-wrap .info-box:hover,
+.opened-dash-board-wrap .info-box:focus-within {
+    background: #202831;
+    border-color: #34D399;
+}
+.opened-dash-board-wrap .info-box .info-box-icon {
+    position: relative;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    margin: 16px 0 0 16px;
+    border-radius: 10px;
+    background: #19392F !important;
+    font-size: 22px;
+    color: #34D399 !important;
+    opacity: 1;
+    filter: none;
+}
+/* Keep weather and warning glyphs in their original semantic colors. */
+.opened-dash-board-wrap .info-box:not(.info-box-weather) .info-box-icon i:not(.error):not(.fa-exclamation-triangle):not(.fa-exclamation-circle) {
+    color: #34D399 !important;
+}
+.opened-dash-board-wrap .info-box-content {
+    margin-left: 76px;
+    padding: 16px 12px 16px 0;
+    height: auto;
+    min-width: 0;
+}
+.opened-dash-board-wrap .info-box-title {
+    color: #9BA8B7;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+    opacity: 1;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+.opened-dash-board-wrap .info-box-number {
+    color: #E8EDF3;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+}
+.opened-dash-board-wrap .info-box-text { font-size: 13px; line-height: 1.5; }
+.opened-dash-board-wrap .info-box-line { line-height: 1.6; }
+.opened-dash-board-wrap .info-box-line-text {
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+    .opened-dash-board-wrap .info-box { transition: none; }
+}
+/* ==========================================================
+   ACODINK DARK v1.3.1
+   Dashboard KPI Refinement
+   ========================================================== */
+
+/* 01. Distribución de tarjetas operativas */
+
+.opened-dash-board-wrap .infobox-haslink {
+    display: flow-root;
+    padding: 14px;
+    min-height: 140px;
+}
+
+/* 02. Iconografía */
+
+.opened-dash-board-wrap .infobox-haslink .info-box-icon {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    margin: 0;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+/* 03. Contenido */
+
+.opened-dash-board-wrap .infobox-haslink .info-box-content {
+    margin: 0;
+    padding: 0;
+    height: auto;
+}
+
+/* 04. Encabezado */
+
+.opened-dash-board-wrap .infobox-haslink .info-box-title {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    width: auto;
+    margin-left: 48px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #E8EDF3;
+    opacity: 1;
+}
+
+/* 05. Contenedor de indicadores */
+
+.opened-dash-board-wrap .info-box-lines {
+    clear: both;
+    border-top: 1px solid #2B343E;
+    padding-top: 8px;
+}
+
+/* 06. Filas de indicadores */
+
+.opened-dash-board-wrap .info-box-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    white-space: normal;
+}
+
+/* 07. Etiquetas */
+
+.opened-dash-board-wrap .info-box-line-text {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: #9BA8B7;
+    white-space: normal;
+}
+
+/* 08. Indicadores numéricos */
+
+.opened-dash-board-wrap
+.info-box-line .nowraponall .classfortooltip:not(.badge-warning) {
+    font-size: 16px;
+    font-weight: 600;
+    color: #E8EDF3;
+    font-variant-numeric: tabular-nums;
+    opacity: 1;
+}
+
+/* 09. Indicadores activos */
+
+.opened-dash-board-wrap .info-box-line .badge-info {
+    background: #19392F;
+    color: #34D399;
+    border-radius: 6px;
+    padding: 3px 8px;
+}
+
+/* 10. Interacción */
+
+.opened-dash-board-wrap
+.info-box-text-a:hover .info-box-line-text {
+    color: #34D399;
+}
+
+.opened-dash-board-wrap
+.info-box-createlink:focus-visible {
+    opacity: 1;
+    outline: 2px solid #34D399;
+}
+
+
+/* ==========================================================
+   ACODINK DARK v1.3.2
+   Dashboard Layout Consistency
+   ========================================================== */
+
+.opened-dash-board-wrap .box-flex-container {
+    align-items: stretch;
+}
+
+.opened-dash-board-wrap .box-flex-item {
+    display: flex;
+}
+
+.opened-dash-board-wrap .box-flex-item-with-margin {
+    display: flex;
+    width: 100%;
+}
+
+.opened-dash-board-wrap .info-box {
+    flex: 1;
+    min-height: 140px;
+}

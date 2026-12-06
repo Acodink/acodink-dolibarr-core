@@ -1397,6 +1397,7 @@ class DolGraph
 			}
 			$this->stringtoshow .= '} } };' . "\n";
 
+			$this->stringtoshow .= $this->acodinkChartAppearance(false);
 			$this->stringtoshow .= '
 				var ctx = document.getElementById("canvas_' . $tag . '").getContext("2d");
 				var chart = new Chart(ctx, {
@@ -1525,6 +1526,7 @@ class DolGraph
 				$this->stringtoshow .= '}},';
 			}
 			$this->stringtoshow .= '};';
+			$this->stringtoshow .= $this->acodinkChartAppearance(true);
 			$this->stringtoshow .= '
 				var ctx = document.getElementById("canvas_' . $tag . '").getContext("2d");
 				var chart = new Chart(ctx, {
@@ -1663,6 +1665,53 @@ class DolGraph
 		}
 
 		$this->stringtoshow .= '</script>' . "\n";
+	}
+
+
+
+	/**
+	 * ACODINK Dark v1.4.1 - Shared Chart.js presentation options.
+	 * Preserve existing legend visibility, tooltip callbacks and axis settings.
+	 *
+	 * @param bool $cartesian Whether the chart uses Cartesian axes
+	 * @return string JavaScript appearance configuration
+	 */
+	private function acodinkChartAppearance($cartesian)
+	{
+		$js = <<<'JS'
+options.color = "#E8EDF3";
+options.plugins = options.plugins || {};
+options.plugins.legend = options.plugins.legend || {};
+options.plugins.legend.labels = Object.assign({}, options.plugins.legend.labels, {
+    color: "#E8EDF3", usePointStyle: true, pointStyle: "circle",
+    boxWidth: 8, boxHeight: 8, padding: 16,
+    font: { size: 12, weight: "500" }
+});
+options.plugins.tooltip = Object.assign({}, options.plugins.tooltip, {
+    backgroundColor: "#151A20", titleColor: "#E8EDF3",
+    bodyColor: "#E8EDF3", borderColor: "#45515E",
+    borderWidth: 1, cornerRadius: 8, padding: 12
+});
+JS;
+		if ($cartesian) {
+			$js .= "\n" . <<<'JS'
+options.scales = options.scales || {};
+["x", "y"].forEach(function(axis) {
+    var scale = options.scales[axis] || {};
+    scale.ticks = Object.assign({}, scale.ticks, {
+        color: "#9BA8B7", font: { size: 11 }
+    });
+    scale.grid = Object.assign({}, scale.grid, {
+        color: "#2B343E", drawBorder: false
+    });
+    scale.border = Object.assign({}, scale.border, { display: false });
+    options.scales[axis] = scale;
+});
+options.elements = options.elements || {};
+options.elements.bar = Object.assign({}, options.elements.bar, { borderRadius: 4 });
+JS;
+		}
+		return $js . "\n";
 	}
 
 

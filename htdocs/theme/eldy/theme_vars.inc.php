@@ -47,7 +47,33 @@ if (!defined('ISLOADEDBYSTEELSHEET')) {	// File is run after an include of a php
 
 $theme_bgcolor = array(hexdec('F4'), hexdec('F4'), hexdec('F4'));
 $theme_bgcoloronglet = array(hexdec('DE'), hexdec('E7'), hexdec('EC'));
+/* ==========================================================
+ * ACODINK DARK v1.4
+ * Enterprise Data Visualization
+ * ========================================================== */
 
+// Corporate chart palette
+$theme_datacolor = array(
+    array(52, 211, 153),   // Emerald
+    array(96, 165, 250),   // Blue
+    array(167, 139, 250),  // Violet
+    array(251, 191, 36),   // Amber
+    array(34, 211, 238),   // Cyan
+    array(251, 113, 133),  // Rose
+    array(45, 212, 191),   // Teal
+    array(129, 140, 248),  // Indigo
+    array(251, 146, 60),   // Orange
+    array(163, 230, 53),   // Lime
+    array(232, 121, 249),  // Fuchsia
+    array(148, 163, 184),  // Slate
+    array(244, 114, 182),  // Pink
+    array(125, 211, 252),  // Sky
+);
+
+// Chart surfaces
+$theme_bordercolor = array(43, 52, 62);
+$theme_bgcolor = array(27, 34, 42);
+$theme_bgcoloronglet = array(21, 26, 32);
 // Colors
 $colorbackbody = '255,255,255';
 $colorbackhmenu1 = '38,60,92'; // topmenu
