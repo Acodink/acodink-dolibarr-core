@@ -1764,8 +1764,8 @@ function top_htmlhead($head, $title = '', $disablejs = 0, $disablehead = 0, $arr
 			print '<meta name="MAIN_FEATURES_LEVEL" content="'.getDolGlobalInt('MAIN_FEATURES_LEVEL').'">'."\n";
 		}
 		// Favicon
-		$favicon = DOL_URL_ROOT.'/theme/dolibarr_256x256_color.png';
-		$appletouchicon = DOL_URL_ROOT.'/theme/apple-touch-icon.png';
+// ACODINK - Corporate favicon.
+$favicon = DOL_URL_ROOT.'/favicon.ico?v='.ACODINK_APPLICATION_VERSION;		$appletouchicon = DOL_URL_ROOT.'/theme/apple-touch-icon.png';
 		if (!empty($mysoc->logo_squarred_mini)) {
 			$favicon = DOL_URL_ROOT.'/viewimage.php?cache=1&modulepart=mycompany&file='.urlencode('logos/thumbs/'.$mysoc->logo_squarred_mini);
 		}
@@ -2381,19 +2381,56 @@ function top_menu($head, $title = '', $target = '', $disablejs = 0, $disablehead
 			$toprightmenu .= $form->textwithtooltip('', $langs->trans("PrintContentArea"), 2, 1, $text, 'login_block_elem', 2);
 		}
 
-		// ACODINK - Corporate help center.
+		// Link to Dolibarr wiki pages
 		if (!getDolGlobalString('MAIN_HELP_DISABLELINK') && !getDolGlobalString('MAIN_OPTIMIZEFORTEXTBROWSER')) {
-			$helpurl = getDolGlobalString('ACODINK_HELP_URL', 'https://acodink.com/');
-			if (filter_var($helpurl, FILTER_VALIDATE_URL) && in_array(strtolower((string) parse_url($helpurl, PHP_URL_SCHEME)), array('https', 'http'), true)) {
-				$title = 'Centro de ayuda ACODINK';
-				$text = '<a class="help" target="_blank" rel="noopener noreferrer" href="'.dol_escape_htmltag($helpurl).'">';
-				$text .= '<span class="fa fa-question-circle atoplogin valignmiddle"></span>';
+			$langs->load("help");
+
+			$helpbaseurl = '';
+			$helppage = '';
+			$mode = '';
+			$helppresent = '';
+
+			if (empty($helppagename)) {
+				$helppagename = 'EN:User_documentation|FR:Documentation_utilisateur|ES:Documentación_usuarios|DE:Benutzerdokumentation';
+			} else {
+				$helppresent = 'helppresent';
+			}
+
+			// Get helpbaseurl, helppage and mode from helppagename and langs
+			$arrayres = getHelpParamFor($helppagename, $langs);
+			$helpbaseurl = $arrayres['helpbaseurl'];
+			$helppage = $arrayres['helppage'];
+			$mode = $arrayres['mode'];
+
+			// Link to help pages
+			if ($helpbaseurl && $helppage) {
+				$text = '';
+				$title = $langs->trans($mode == 'wiki' ? 'GoToWikiHelpPage' : 'GoToHelpPage').', ';
+				if ($mode == 'wiki') {
+					$title .= '<br>'.img_picto('', 'globe', 'class="pictofixedwidth"').$langs->trans("PageWiki").' '.dol_escape_htmltag('"'.strtr($helppage, '_', ' ').'"');
+					if ($helppresent) {
+						$title .= ' <span class="opacitymedium">('.$langs->trans("DedicatedPageAvailable").')</span>';
+					} else {
+						$title .= ' <span class="opacitymedium">('.$langs->trans("HomePage").')</span>';
+					}
+				}
+				$text .= '<a class="help" target="_blank" rel="noopener noreferrer" href="';
+				if ($mode == 'wiki') {
+					// @phan-suppress-next-line PhanPluginPrintfVariableFormatString
+					$text .= sprintf($helpbaseurl, urlencode(html_entity_decode($helppage)));
+				} else {
+					// @phan-suppress-next-line PhanPluginPrintfVariableFormatString
+					$text .= sprintf($helpbaseurl, $helppage);
+				}
+				$text .= '">';
+				$text .= '<span class="fa fa-question-circle atoplogin valignmiddle'.($helppresent ? ' '.$helppresent : '').'"></span>';
+				$text .= '<span class="fa fa-long-arrow-alt-up helppresentcircle'.($helppresent ? '' : ' unvisible').'"></span>';
 				$text .= '</a>';
 				// @phan-suppress-next-line PhanPluginSuspiciousParamPosition
 				$toprightmenu .= $form->textwithtooltip('', $title, 2, 1, $text, 'login_block_elem', 2);
 			}
 
-			// Preserve the optional database information in the version tooltip.
+			// Version
 			if (getDolGlobalString('MAIN_SHOWDATABASENAMEINHELPPAGESLINK')) {
 				$langs->load('admin');
 				$appli .= '<br>'.$langs->trans("Database").': '.$db->database_name;
