@@ -328,7 +328,7 @@ if ($action == "set" || empty($action) || preg_match('/upgrade/i', $action)) {
 	include_once DOL_DOCUMENT_ROOT.'/core/class/hookmanager.class.php';
 	$hookmanager = new HookManager($db);
 
-	$$ok = 0;
+	$ok = 0;
 
 /* ==========================================================
  * ACODINK Smart Installer v2.0
@@ -513,14 +513,34 @@ if ($success && $acodinkSmartInstall) {
             .'Configuración empresarial guardada correctamente.'
             .'</div>';
 
+
+
+            /* ======================================================
+ * 05. Activate business profile modules
+ * ====================================================== */
+
+// Initialize administrator context.
+$user = $newuser;
+
+// Activate selected business modules.
+$acodinkActivatedModules = acodinkActivateBusinessModules(
+    $db,
+    $acodinkInstallation
+);
+
+// Display activation summary.
+print '<div class="ok">'
+    .'Módulos empresariales configurados: '
+    .count($acodinkActivatedModules)
+    .'</div>';
+
     } catch (Throwable $e) {
 
         $success = 0;
         $error = 1;
 
         dolibarr_install_syslog(
-            'ACODINK: business configuration failed',
-            LOG_ERR
+'ACODINK: business provisioning failed',            LOG_ERR
         );
 
         print '<div class="error">'
@@ -622,24 +642,63 @@ if ($success && $acodinkSmartInstall) {
 					}
 				}
 
-				// Loop on each modules to activate it
-				if (!empty($tmparray)) {
-					foreach ($tmparray as $modtoactivate) {
-						$modtoactivatenew = preg_replace('/\.class\.php$/i', '', $modtoactivate);
-						//print $langs->trans("ActivateModule", $modtoactivatenew).'<br>';
+// Loop on each modules to activate it
+if (!empty($tmparray)) {
+    foreach ($tmparray as $modtoactivate) {
 
-						$file = $modtoactivatenew.'.class.php';
-						dolibarr_install_syslog('step5: activate module file='.$file);
-						$res = dol_include_once("/core/modules/".$file);
+        $modtoactivatenew = preg_replace(
+            '/\.class\.php$/i',
+            '',
+            $modtoactivate
+        );
 
-						$res = activateModule($modtoactivatenew, 1);
-						if (!empty($res['errors'])) {
-							print 'ERROR: failed to activateModule() file='.$file;
-						}
-					}
-					//print '<br>';
-				}
+        $file = $modtoactivatenew.'.class.php';
 
+        dolibarr_install_syslog(
+            'step5: activate module file='.$file
+        );
+
+        $res = dol_include_once("/core/modules/".$file);
+
+        $res = activateModule($modtoactivatenew, 1);
+
+        if (!is_array($res) || !empty($res['errors'])) {
+
+            print 'ERROR: failed to activateModule() file='
+                .htmlspecialchars($file, ENT_QUOTES, 'UTF-8');
+
+            if ($acodinkSmartInstall) {
+                $success = 0;
+                $error = 1;
+                break;
+            }
+        }
+    }
+}
+/* ==========================================================
+ * ACODINK Smart Installer v2.0
+ * 06. Installation completion safety check
+ * ========================================================== */
+
+if ($acodinkSmartInstall && !$success) {
+
+    $db->rollback();
+
+    dolibarr_install_syslog(
+        'ACODINK: module activation failed',
+        LOG_ERR
+    );
+
+    print '<div class="error">'
+        .'La instalación empresarial no pudo completarse. '
+        .'Se requiere una revisión técnica antes de continuar.'
+        .'</div>';
+
+    $db->close();
+
+    pFooter(1, $setuplang);
+    exit;
+}
 				// Now delete the flag that say installation is not complete
 				dolibarr_install_syslog('step5: remove MAIN_NOT_INSTALLED const');
 				$resql = $db->query("DELETE FROM ".MAIN_DB_PREFIX."const WHERE ".$db->decrypt('name')." = 'MAIN_NOT_INSTALLED'");

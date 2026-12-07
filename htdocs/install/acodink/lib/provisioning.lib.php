@@ -178,3 +178,97 @@ function acodinkApplyBusinessConfiguration(
         );
     }
 }
+/* ==========================================================
+ * 04. Business module activation
+ * ========================================================== */
+
+function acodinkActivateBusinessModules(
+    $db,
+    array $installation
+): array
+{
+    global $conf, $langs, $mysoc;
+
+    if (
+        empty($installation['valid'])
+        || empty($installation['plan']['ready_for_review'])
+    ) {
+        throw new RuntimeException(
+            'El plan de módulos no es válido.'
+        );
+    }
+
+    require_once DOL_DOCUMENT_ROOT
+        .'/core/lib/admin.lib.php';
+
+    $modules = array_unique(
+        $installation['plan']['modules']
+    );
+
+    $activated = [];
+
+    // Verify supplier module compatibility.
+    if (getDolGlobalString('MAIN_USE_NEW_SUPPLIERMOD')) {
+        throw new RuntimeException(
+            'Configuración de proveedores incompatible.'
+        );
+    }
+
+    foreach ($modules as $module) {
+
+        // 01. Validate module identifier.
+        if (!preg_match('/^mod[A-Za-z0-9]+$/D', $module)) {
+            throw new RuntimeException(
+                'Identificador de módulo inválido.'
+            );
+        }
+
+        // 02. Resolve native module descriptor.
+        $file = DOL_DOCUMENT_ROOT
+            .'/core/modules/'
+            .$module.'.class.php';
+
+        if (!is_readable($file)) {
+            throw new RuntimeException(
+                'Módulo no disponible: '.$module
+            );
+        }
+
+        require_once $file;
+
+        if (!class_exists($module)) {
+            throw new RuntimeException(
+                'Clase de módulo no disponible: '.$module
+            );
+        }
+
+        // 03. Initialize native module descriptor.
+        $descriptor = new $module($db);
+
+        // 04. Activate module and its dependencies.
+        $result = activateModule($module, 1);
+
+        if (
+            !is_array($result)
+            || !empty($result['errors'])
+        ) {
+            throw new RuntimeException(
+                'Error al activar el módulo: '.$module
+            );
+        }
+
+        // 05. Verify activation in configuration.
+        if (
+            empty($descriptor->const_name)
+            || !getDolGlobalString($descriptor->const_name)
+        ) {
+            throw new RuntimeException(
+                'No se pudo confirmar el módulo: '.$module
+            );
+        }
+
+        $activated[] = $module;
+    }
+
+    return $activated;
+}
