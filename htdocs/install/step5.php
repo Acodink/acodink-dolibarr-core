@@ -219,6 +219,12 @@ if ($acodinkSmartInstall) {
             );
         }
 
+        if ($versionfrom !== '' || $versionto !== '') {
+            throw new RuntimeException(
+                'Una instalación nueva no admite parámetros de actualización.'
+            );
+        }
+
         require_once __DIR__
             .'/acodink/lib/provisioning.lib.php';
 
@@ -481,7 +487,7 @@ if ($action == "set") {
 				print $langs->trans("AdminLoginCreatedSuccessfuly", $login)."<br>";
 				$success = 1;
 			} else {
-				if ($result == -6) {	//login or email already exists
+				if ($result == -6 && !$acodinkSmartInstall) {	//login or email already exists
 					dolibarr_install_syslog('step5: AdminLoginAlreadyExists', LOG_WARNING);
 					print '<div class="warning warningbackground">'.$newuser->error."</div>";
 					$success = 1;
@@ -523,6 +529,20 @@ if ($success && $acodinkSmartInstall) {
 $user = $newuser;
 
 // Activate selected business modules.
+// Include native default modules.
+$acodinkInstallation['plan']['modules'] = array_values(
+    array_unique(
+        array_merge(
+            $acodinkInstallation['plan']['modules'],
+            [
+                'modAgenda',
+                'modExport',
+                'modFckeditor',
+                'modImport',
+            ]
+        )
+    )
+);
 $acodinkActivatedModules = acodinkActivateBusinessModules(
     $db,
     $acodinkInstallation
@@ -548,7 +568,43 @@ print '<div class="ok">'
             .'</div>';
     }
 }
-			if ($success) {
+			/* ==========================================================
+ * ACODINK Smart Installer v2.0
+ * 06. Controlled installation finalization
+ * ========================================================== */
+
+if ($success && $acodinkSmartInstall) {
+    try {
+        require_once __DIR__
+            .'/acodink/lib/finalization.lib.php';
+
+        acodinkFinalizeInstallation(
+            $db,
+            $conf,
+            $acodinkInstallation['plan']['modules'],
+            $targetversion,
+            $setuplang
+        );
+
+        print '<div class="ok">'
+            .'Integridad de la instalación verificada correctamente.'
+            .'</div>';
+
+    } catch (Throwable $e) {
+        $success = 0;
+        $error = 1;
+
+        dolibarr_install_syslog(
+            'ACODINK: installation finalization failed',
+            LOG_ERR
+        );
+
+        print '<div class="error">'
+            .'No fue posible finalizar la instalación empresarial.'
+            .'</div>';
+    }
+
+} elseif ($success && !$acodinkSmartInstall) {
 				// Insert MAIN_VERSION_FIRST_INSTALL in a dedicated transaction. So if it fails (when first install was already done), we can do other following requests.
 				$db->begin();
 				dolibarr_install_syslog('step5: set MAIN_VERSION_FIRST_INSTALL const to '.$targetversion, LOG_DEBUG);
@@ -560,6 +616,7 @@ print '<div class="ok">'
 					//if (! $resql) dol_print_error($db,'Error in setup program');      // We ignore errors. Key may already exists
 					$db->commit();
 				}
+
 
 				$db->begin();
 
@@ -667,37 +724,8 @@ if (!empty($tmparray)) {
             print 'ERROR: failed to activateModule() file='
                 .htmlspecialchars($file, ENT_QUOTES, 'UTF-8');
 
-            if ($acodinkSmartInstall) {
-                $success = 0;
-                $error = 1;
-                break;
-            }
         }
     }
-}
-/* ==========================================================
- * ACODINK Smart Installer v2.0
- * 06. Installation completion safety check
- * ========================================================== */
-
-if ($acodinkSmartInstall && !$success) {
-
-    $db->rollback();
-
-    dolibarr_install_syslog(
-        'ACODINK: module activation failed',
-        LOG_ERR
-    );
-
-    print '<div class="error">'
-        .'La instalación empresarial no pudo completarse. '
-        .'Se requiere una revisión técnica antes de continuar.'
-        .'</div>';
-
-    $db->close();
-
-    pFooter(1, $setuplang);
-    exit;
 }
 				// Now delete the flag that say installation is not complete
 				dolibarr_install_syslog('step5: remove MAIN_NOT_INSTALLED const');
