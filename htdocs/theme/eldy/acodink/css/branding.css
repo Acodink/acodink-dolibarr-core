@@ -1,0 +1,244 @@
+/* ============================================================
+   ACODINK BUSINESS SUITE
+   Enterprise UI - Corporate Branding
+   Version: 1.8.0
+   ============================================================ */
+
+
+/* ============================================================
+   01. CORPORATE DESIGN TOKENS
+   ============================================================ */
+
+:root {
+    --ac-brand-primary: #34D399;
+    --ac-brand-background: #101418;
+    --ac-brand-surface: #1B222A;
+    --ac-brand-hover: #242D36;
+    --ac-brand-border: #2B343E;
+    --ac-brand-text: #E8EDF3;
+    --ac-brand-muted: #9BA8B7;
+    --ac-brand-danger: #F87171;
+    --ac-brand-accent: #19392F;
+}
+
+
+/* ============================================================
+   02. USER DROPDOWN CONTAINER
+   ============================================================ */
+
+#topmenu-login-dropdown .dropdown-menu {
+    background: var(--ac-brand-surface);
+    color: var(--ac-brand-text);
+    border: 1px solid var(--ac-brand-border);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+    padding: 0;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   03. USER PROFILE HEADER
+   ============================================================ */
+
+#topmenu-login-dropdown .user-header {
+    background: var(--ac-brand-surface);
+    color: var(--ac-brand-text);
+    padding: 24px 18px;
+    height: auto;
+    text-align: center;
+    border: 0;
+}
+
+#topmenu-login-dropdown .user-header p {
+    color: var(--ac-brand-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 12px 0 0;
+}
+
+#topmenu-login-dropdown .user-header small {
+    color: var(--ac-brand-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+#topmenu-login-dropdown .user-header i {
+    color: var(--ac-brand-primary);
+}
+
+
+/* ============================================================
+   04. PROFILE AVATAR
+   ============================================================ */
+
+#topmenu-login-dropdown .dropdown-user-image {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--ac-brand-primary);
+    background: var(--ac-brand-accent);
+    box-sizing: border-box;
+}
+
+#topmenu-login-dropdown .acodink-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--ac-brand-accent);
+    color: var(--ac-brand-primary);
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+#topmenu-login-dropdown .acodink-avatar-small {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+}
+
+#topmenu-login-dropdown .acodink-avatar-large {
+    width: 72px;
+    height: 72px;
+    font-size: 28px;
+    border: 1px solid var(--ac-brand-primary);
+}
+
+
+/* ============================================================
+   05. COMPANY AND SESSION INFORMATION
+   ============================================================ */
+
+#topmenu-login-dropdown .user-body {
+    background: var(--ac-brand-surface);
+    color: var(--ac-brand-muted);
+    border: 0;
+    border-top: 1px solid var(--ac-brand-border);
+    padding: 14px 18px;
+    font-size: 12px;
+    line-height: 1.8;
+    max-height: 45vh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+#topmenu-login-dropdown .user-body b {
+    color: var(--ac-brand-text);
+    font-weight: 500;
+}
+
+#topmenulogincompanyinfo-btn,
+#topmenuloginmoreinfo-btn {
+    display: inline-block;
+    color: var(--ac-brand-text);
+    padding: 8px 0;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+
+#topmenulogincompanyinfo-btn:hover,
+#topmenuloginmoreinfo-btn:hover {
+    color: var(--ac-brand-primary);
+}
+
+#topmenulogincompanyinfo-btn i,
+#topmenuloginmoreinfo-btn i {
+    color: var(--ac-brand-primary);
+}
+
+
+/* ============================================================
+   06. USER FOOTER AND ACTION BUTTONS
+   ============================================================ */
+
+#topmenu-login-dropdown .user-footer {
+    background: var(--ac-brand-background);
+    color: var(--ac-brand-text);
+    border: 0;
+    border-top: 1px solid var(--ac-brand-border);
+    padding: 14px;
+}
+
+#topmenu-login-dropdown .button-top-menu-dropdown {
+    background: var(--ac-brand-surface);
+    color: var(--ac-brand-text);
+    border: 1px solid var(--ac-brand-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    transition: background .15s ease,
+                border-color .15s ease,
+                color .15s ease;
+}
+
+#topmenu-login-dropdown .button-top-menu-dropdown:hover {
+    background: var(--ac-brand-accent);
+    border-color: var(--ac-brand-primary);
+    color: var(--ac-brand-primary);
+    text-decoration: none;
+}
+
+#topmenu-login-dropdown .button-top-menu-dropdown i {
+    color: var(--ac-brand-primary);
+}
+
+
+/* ============================================================
+   07. LOGOUT ACTION
+   ============================================================ */
+
+#topmenu-login-dropdown a[accesskey="l"] {
+    color: var(--ac-brand-danger);
+}
+
+#topmenu-login-dropdown a[accesskey="l"] i {
+    color: var(--ac-brand-danger);
+}
+
+#topmenu-login-dropdown a[accesskey="l"]:hover {
+    background: rgba(248, 113, 113, .10);
+    border-color: var(--ac-brand-danger);
+    color: var(--ac-brand-danger);
+}
+
+
+/* ============================================================
+   08. COMMERCIAL VERSION
+   ============================================================ */
+
+.login_block .aversion {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--ac-brand-accent);
+    color: var(--ac-brand-primary);
+    font-weight: 500;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   09. ACCESSIBILITY
+   ============================================================ */
+
+#topmenu-login-dropdown a:focus-visible,
+#topmenu-login-dropdown button:focus-visible {
+    outline: 2px solid var(--ac-brand-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #topmenu-login-dropdown * {
+        transition: none;
+    }
+}
+
+/* END ACODINK CORPORATE BRANDING */

@@ -1,0 +1,24 @@
+/* ACODINK Business Suite - Internal navigation v1.9.1 */
+@media not print {
+    div.tabs { margin-top: 12px; }
+    div.tabBar { border-top-color: var(--colortopbordertitle1); }
+    div.tabs a.tab {
+        padding: 12px 16px;
+        border-radius: 8px 8px 0 0;
+        transition: background-color .15s ease, color .15s ease;
+    }
+    div.tabs a.tabunactive, div.tabs a.tab#unactive {
+        color: #9BA8B7 !important;
+    }
+    div.tabs a.tab:hover { background-color: #242D36; color: #E8EDF3 !important; }
+    div.tabs a.tabactive, div.tabs a.tab#active {
+        background-color: #19392F;
+        color: #34D399 !important;
+        border-bottom: 3px solid #34D399 !important;
+        font-weight: 600 !important;
+    }
+    div.tabs a.tab .badge { background-color: #2B343E; color: #E8EDF3; border-radius: 6px; }
+    div.tabs a.tabactive .badge, div.tabs a.tab#active .badge { background-color: #245344; color: #34D399; }
+    div.tabs a.tab:focus-visible { outline: 2px solid #34D399; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { div.tabs a.tab { transition: none; } }
+}

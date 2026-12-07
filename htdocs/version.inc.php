@@ -32,14 +32,89 @@
  *  \brief      File with the public/commercial version of Dolibarr.
  */
 
-if (!defined('DOL_APPLICATION_TITLE')) {
-	define('DOL_APPLICATION_TITLE', 'Dolibarr');
+/**
+ * \file       htdocs/version.inc.php
+ * \ingroup    core
+ * \brief      ACODINK Business Suite - Product identity
+ *             and ERP engine version.
+ *
+ * Corporate customization by ACODINK - 2026.
+ */
+
+// ============================================================
+// 01. ACODINK BUSINESS SUITE - PRODUCT IDENTITY
+// ============================================================
+
+/**
+ * \file       htdocs/version.inc.php
+ * \ingroup    core
+ * \brief      ACODINK Business Suite - Corporate identity,
+ *             product configuration and ERP engine version.
+ *
+ * Corporate customization by ACODINK - 2026.
+ */
+
+// ============================================================
+// 01. ACODINK BUSINESS SUITE - PRODUCT IDENTITY
+// ============================================================
+
+if (!defined('ACODINK_APPLICATION_TITLE')) {
+    define('ACODINK_APPLICATION_TITLE', 'ACODINK Business Suite');
 }
 
-// The major version of Dolibarr
+if (!defined('ACODINK_APPLICATION_SHORTNAME')) {
+    define('ACODINK_APPLICATION_SHORTNAME', 'ACODINK');
+}
+
+if (!defined('ACODINK_APPLICATION_VERSION')) {
+    define('ACODINK_APPLICATION_VERSION', '1.8.0');
+}
+
+
+// ============================================================
+// 02. ACODINK - CORPORATE SERVICES
+// ============================================================
+
+// Official corporate website.
+if (!defined('ACODINK_WEBSITE_URL')) {
+    define('ACODINK_WEBSITE_URL', 'https://acodink.com/');
+}
+
+// Official documentation and help center.
+if (!defined('ACODINK_DOCUMENTATION_URL')) {
+    define(
+        'ACODINK_DOCUMENTATION_URL',
+        'https://docs.acodink.com/business-suite/'
+    );
+}
+
+
+// ============================================================
+// 03. APPLICATION TITLE - ENGINE COMPATIBILITY
+// ============================================================
+
+if (!defined('DOL_APPLICATION_TITLE')) {
+    define('DOL_APPLICATION_TITLE', ACODINK_APPLICATION_TITLE);
+}
+
+
+// ============================================================
+// 04. ERP ENGINE VERSION - DO NOT MODIFY
+// ============================================================
+
+// Original Dolibarr engine version.
 define('DOL_MAJOR_VERSION', '24');
 define('DOL_MINOR_VERSION', '0.4');
 
+define(
+    'DOL_VERSION',
+    constant('DOL_MAJOR_VERSION').'.'.constant('DOL_MINOR_VERSION')
+);
 
-define('DOL_VERSION', constant('DOL_MAJOR_VERSION').'.'.constant('DOL_MINOR_VERSION'));
-// DOL_VERSION is now a.b.c-alpha, a.b.c-beta, a.b.c-rcX or a.b.c
+// DOL_VERSION format:
+// a.b.c-alpha, a.b.c-beta, a.b.c-rcX or a.b.c.
+
+
+// ============================================================
+// END - ACODINK BUSINESS SUITE
+// ============================================================

@@ -1,0 +1,20 @@
+/* ACODINK Enterprise UI v1.9.0 - Record cards */
+/* 01. Field panels; no clipping of dropdowns or date pickers. */
+div.tabBar .fichehalfleft > table.border,
+div.tabBar .fichehalfright > table.border,
+div.tabBar .fichehalfleft > table.bordernooddeven,
+div.tabBar .fichehalfright > table.bordernooddeven {
+    background-color: #1B222A;
+    border: 1px solid #2B343E;
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+/* 02. Field labels. Required labels retain their native indicator. */
+table.tableforfield > tbody > tr:not(.liste_titre) > td:first-of-type:not(.nottitleforfield):not(.fieldrequired) {
+    color: #9BA8B7;
+}
+/* 03. Record action spacing without altering button semantics. */
+div.tabsAction > a {
+    margin-inline-start: 6px;
+}

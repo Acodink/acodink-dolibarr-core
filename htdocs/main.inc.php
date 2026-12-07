@@ -2265,7 +2265,7 @@ function top_menu($head, $title = '', $target = '', $disablejs = 0, $disablehead
 		if ($applicustom) {
 			$appli = (preg_match('/^\+/', $applicustom) ? $appli : '').$applicustom;
 		} else {
-			$appli .= " ".DOL_VERSION;
+			$appli .= ' v'.ACODINK_APPLICATION_VERSION;
 		}
 
 		if (getDolGlobalInt('MAIN_FEATURES_LEVEL')) {
@@ -2381,56 +2381,19 @@ function top_menu($head, $title = '', $target = '', $disablejs = 0, $disablehead
 			$toprightmenu .= $form->textwithtooltip('', $langs->trans("PrintContentArea"), 2, 1, $text, 'login_block_elem', 2);
 		}
 
-		// Link to Dolibarr wiki pages
+		// ACODINK - Corporate help center.
 		if (!getDolGlobalString('MAIN_HELP_DISABLELINK') && !getDolGlobalString('MAIN_OPTIMIZEFORTEXTBROWSER')) {
-			$langs->load("help");
-
-			$helpbaseurl = '';
-			$helppage = '';
-			$mode = '';
-			$helppresent = '';
-
-			if (empty($helppagename)) {
-				$helppagename = 'EN:User_documentation|FR:Documentation_utilisateur|ES:Documentación_usuarios|DE:Benutzerdokumentation';
-			} else {
-				$helppresent = 'helppresent';
-			}
-
-			// Get helpbaseurl, helppage and mode from helppagename and langs
-			$arrayres = getHelpParamFor($helppagename, $langs);
-			$helpbaseurl = $arrayres['helpbaseurl'];
-			$helppage = $arrayres['helppage'];
-			$mode = $arrayres['mode'];
-
-			// Link to help pages
-			if ($helpbaseurl && $helppage) {
-				$text = '';
-				$title = $langs->trans($mode == 'wiki' ? 'GoToWikiHelpPage' : 'GoToHelpPage').', ';
-				if ($mode == 'wiki') {
-					$title .= '<br>'.img_picto('', 'globe', 'class="pictofixedwidth"').$langs->trans("PageWiki").' '.dol_escape_htmltag('"'.strtr($helppage, '_', ' ').'"');
-					if ($helppresent) {
-						$title .= ' <span class="opacitymedium">('.$langs->trans("DedicatedPageAvailable").')</span>';
-					} else {
-						$title .= ' <span class="opacitymedium">('.$langs->trans("HomePage").')</span>';
-					}
-				}
-				$text .= '<a class="help" target="_blank" rel="noopener noreferrer" href="';
-				if ($mode == 'wiki') {
-					// @phan-suppress-next-line PhanPluginPrintfVariableFormatString
-					$text .= sprintf($helpbaseurl, urlencode(html_entity_decode($helppage)));
-				} else {
-					// @phan-suppress-next-line PhanPluginPrintfVariableFormatString
-					$text .= sprintf($helpbaseurl, $helppage);
-				}
-				$text .= '">';
-				$text .= '<span class="fa fa-question-circle atoplogin valignmiddle'.($helppresent ? ' '.$helppresent : '').'"></span>';
-				$text .= '<span class="fa fa-long-arrow-alt-up helppresentcircle'.($helppresent ? '' : ' unvisible').'"></span>';
+			$helpurl = getDolGlobalString('ACODINK_HELP_URL', 'https://acodink.com/');
+			if (filter_var($helpurl, FILTER_VALIDATE_URL) && in_array(strtolower((string) parse_url($helpurl, PHP_URL_SCHEME)), array('https', 'http'), true)) {
+				$title = 'Centro de ayuda ACODINK';
+				$text = '<a class="help" target="_blank" rel="noopener noreferrer" href="'.dol_escape_htmltag($helpurl).'">';
+				$text .= '<span class="fa fa-question-circle atoplogin valignmiddle"></span>';
 				$text .= '</a>';
 				// @phan-suppress-next-line PhanPluginSuspiciousParamPosition
 				$toprightmenu .= $form->textwithtooltip('', $title, 2, 1, $text, 'login_block_elem', 2);
 			}
 
-			// Version
+			// Preserve the optional database information in the version tooltip.
 			if (getDolGlobalString('MAIN_SHOWDATABASENAMEINHELPPAGESLINK')) {
 				$langs->load('admin');
 				$appli .= '<br>'.$langs->trans("Database").': '.$db->database_name;
@@ -2439,7 +2402,8 @@ function top_menu($head, $title = '', $target = '', $disablejs = 0, $disablehead
 
 		// Version
 		if (!getDolGlobalString('MAIN_OPTIMIZEFORTEXTBROWSER') && getDolGlobalInt('MAIN_HIDE_VERSION') == 0) {
-			$text = '<span class="aversion"><span class="hideonsmartphone small">'.DOL_VERSION.'</span></span>';
+			// ACODINK - Commercial product version.
+			$text = '<span class="aversion"><span class="hideonsmartphone small">v'.ACODINK_APPLICATION_VERSION.'</span></span>';
 			// @phan-suppress-next-line PhanPluginSuspiciousParamPosition
 			$toprightmenu .= $form->textwithtooltip('', $appli, 2, 1, $text, 'login_block_elem', 2);
 		}
@@ -2508,17 +2472,12 @@ function top_menu_user($hideloginname = 0, $urllogout = '')
 		$userImage          = Form::showphoto('userphoto', $user, 0, 0, 0, 'photouserphoto userphoto', 'small', 0, 1);
 		$userDropDownImage  = Form::showphoto('userphoto', $user, 0, 0, 0, 'dropdown-user-image', 'small', 0, 1);
 	} else {
-		$nophoto = '/public/theme/common/user_anonymous.png';
-		if ($user->gender == 'man') {
-			$nophoto = '/public/theme/common/user_man.png';
-		}
-		if ($user->gender == 'woman') {
-			$nophoto = '/public/theme/common/user_woman.png';
-		}
-
-		$userImage = img_picto('', 'user', 'class="photo photouserphoto userphoto"');
-		//$userImage = '<img class="photo photouserphoto userphoto" alt="" src="'.DOL_URL_ROOT.$nophoto.'" aria-hidden="true">';
-		$userDropDownImage = '<img class="photo dropdown-user-image" alt="" src="'.DOL_URL_ROOT.$nophoto.'" aria-hidden="true">';
+		// ACODINK - Corporate avatar with user initials.
+		$avatarName = trim((string) ($user->firstname ?: $user->login));
+		$avatarInitial = $avatarName !== '' ? mb_strtoupper(mb_substr($avatarName, 0, 1, 'UTF-8'), 'UTF-8') : 'U';
+		$avatarInitial = dol_escape_htmltag($avatarInitial);
+		$userImage = '<span class="acodink-avatar acodink-avatar-small" aria-hidden="true">'.$avatarInitial.'</span>';
+		$userDropDownImage = '<span class="acodink-avatar acodink-avatar-large" aria-hidden="true">'.$avatarInitial.'</span>';
 	}
 
 	$dropdownBody = '';
@@ -2645,7 +2604,7 @@ function top_menu_user($hideloginname = 0, $urllogout = '')
 	if ($applicustom) {
 		$appli = (preg_match('/^\+/', $applicustom) ? $appli : '').$applicustom;
 	} else {
-		$appli .= " ".DOL_VERSION;
+		$appli .= ' v'.ACODINK_APPLICATION_VERSION;
 	}
 
 	if (!getDolGlobalString('MAIN_OPTIMIZEFORTEXTBROWSER')) {

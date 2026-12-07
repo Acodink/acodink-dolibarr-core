@@ -1,0 +1,29 @@
+/* ACODINK Enterprise UI v1.9.0 - Tables */
+/* 01. Record fields: preserve native sizing and responsive behavior. */
+div.tabBar table.border > tbody > tr > td,
+div.tabBar table.border > tbody > tr,
+div.tabBar table.bordernooddeven > tbody > tr > td,
+div.tabBar div.border .table-border-row,
+div.tabBar div.border .table-key-border-col,
+div.tabBar div.border .table-val-border-col,
+.fichecenter .tableforfield:not(.margintable) > tbody > tr > td {
+    border-color: #2B343E;
+}
+/* 02. List headers and separators. */
+table.liste > tbody > tr.liste_titre > :is(td, th),
+table.liste > thead > tr > th,
+table.noborder > tbody > tr.liste_titre > :is(td, th) {
+    background-color: #242D36;
+    border-color: #2B343E;
+    color: #E8EDF3;
+}
+table.liste > tbody > tr.oddeven > td,
+table.liste > tbody > tr.evenodd > td {
+    border-color: #2B343E;
+}
+/* 03. Hover only on interactive list rows; retain selection rules. */
+@media (hover: hover) {
+    table.liste > tbody > tr.oddeven:hover:not(.nohover):not(:has(input:checked)) > td {
+        background-color: #242D36;
+    }
+}

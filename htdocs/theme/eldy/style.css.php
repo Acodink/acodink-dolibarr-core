@@ -450,6 +450,26 @@ echo "\n";
  * END - ACODINK ENTERPRISE UI
  * ========================================================== */
 
+// 04. Corporate Branding and Navigation
+echo "\n";
+readfile(__DIR__.'/acodink/css/branding.css');
+// 05. Corporate Tables and Lists
+echo "\n";
+readfile(__DIR__.'/acodink/css/tables.css');
+
+// 06. Corporate Cards and Panels
+echo "\n";
+readfile(__DIR__.'/acodink/css/cards.css');
+
+// 07. Corporate Internal Navigation
+echo "\n";
+readfile(__DIR__.'/acodink/css/tabs.css');
+
+echo "\n";
+echo "\n";
+
+
+
 // Close database connection.
 if (is_object($db)) {
     $db->close();
