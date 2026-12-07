@@ -80,7 +80,12 @@ if (PHP_SAPI !== 'cli' && !$useforcedwizard) {
     try {
         $acodinkToken = acodinkIssueInstallerToken();
     } catch (Throwable $e) {
-        error_log('ACODINK: installer session initialization failed.');
+        error_log(
+    'ACODINK: installer session initialization failed; '
+    .$e->getMessage()
+    .' | session_status='.session_status()
+    .' | headers_sent='.(headers_sent() ? 'yes' : 'no')
+);
         acodinkRejectInstallerRequest();
     }
 }

@@ -12,6 +12,7 @@ declare(strict_types=1);
 require_once __DIR__.'/profiles.lib.php';
 require_once __DIR__.'/localization.lib.php';
 require_once __DIR__.'/company.lib.php';
+require_once __DIR__.'/modules.lib.php';
 
 
 /* ==========================================================
@@ -215,59 +216,32 @@ function acodinkActivateBusinessModules(
     }
 
     foreach ($modules as $module) {
+        $stage = 'descriptor';
+        try {
+            $descriptor = acodinkModuleDescriptor($db, $module);
+            $stage = 'activation';
+            error_log('ACODINK activating '.$module);
+            $result = activateModule($module, 1);
 
-        // 01. Validate module identifier.
-        if (!preg_match('/^mod[A-Za-z0-9]+$/D', $module)) {
-            throw new RuntimeException(
-                'Identificador de módulo inválido.'
-            );
+
+            if (!is_array($result) || !isset($result['errors']) || !is_array($result['errors']) || count($result['errors']) !== 0) {
+                error_log('ACODINK native activation failed: '.$module.' errors='.(is_array($result['errors'] ?? null) ? count($result['errors']) : -1));
+                throw new RuntimeException('Error al activar el módulo: '.$module);
+            }
+            $stage = 'transaction';
+            if ((int) $db->transaction_opened !== 0) {
+                throw new RuntimeException('Transacción pendiente: '.$module);
+            }
+            $stage = 'refresh';
+            $conf->setValues($db);
+            $stage = 'verification';
+            acodinkAssertModuleEnabled($db, $descriptor, $module);
+            $activated[] = $module;
+            error_log('ACODINK verified '.$module);
+        } catch (Throwable $e) {
+            acodinkLogModuleFailure($module, $stage, $e);
+            throw $e;
         }
-
-        // 02. Resolve native module descriptor.
-        $file = DOL_DOCUMENT_ROOT
-            .'/core/modules/'
-            .$module.'.class.php';
-
-        if (!is_readable($file)) {
-            throw new RuntimeException(
-                'Módulo no disponible: '.$module
-            );
-        }
-
-        require_once $file;
-
-        if (!class_exists($module)) {
-            throw new RuntimeException(
-                'Clase de módulo no disponible: '.$module
-            );
-        }
-
-        // 03. Initialize native module descriptor.
-        $descriptor = new $module($db);
-
-        // 04. Activate module and its dependencies.
-        $result = activateModule($module, 1);
-
-        if (
-            !is_array($result)
-            || !empty($result['errors'])
-        ) {
-            throw new RuntimeException(
-                'Error al activar el módulo: '.$module
-            );
-        }
-
-        // 05. Verify activation in configuration.
-        if (
-            empty($descriptor->const_name)
-            || !getDolGlobalString($descriptor->const_name)
-        ) {
-            throw new RuntimeException(
-                'No se pudo confirmar el módulo: '.$module
-            );
-        }
-
-        $activated[] = $module;
     }
 
     return $activated;

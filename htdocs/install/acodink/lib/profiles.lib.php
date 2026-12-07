@@ -18,7 +18,7 @@ function acodinkProfileModules(string $id, array $visited = []): array
     if (($data['id'] ?? null) !== $id || !isset($data['modules']) || !is_array($data['modules']) || !array_is_list($data['modules']) || !array_key_exists('extends', $data)) throw new RuntimeException('Perfil mal formado.');
     $parent = $data['extends'];
     if ($parent !== ($id === 'base' ? null : 'base')) throw new RuntimeException('Herencia inválida.');
-    $modules = $parent === null ? ['modFournisseur'] : acodinkProfileModules($parent, [...$visited, $id]);
+    $modules = $parent === null ? [] : acodinkProfileModules($parent, [...$visited, $id]);
     foreach ($data['modules'] as $module) {
         if (!is_string($module) || !preg_match('/\Amod[A-Za-z0-9]+\z/', $module) || in_array($module, ['modSupplierOrder','modSupplierInvoice'], true)) throw new RuntimeException('Módulo no permitido.');
         $modules[] = $module;

@@ -70,16 +70,24 @@ function acodinkValidateCompany(array $input): array
         ];
     }
 
-    // Normalize Mexican tax identifier.
-    $company['rfc'] = mb_strtoupper(
-        $company['rfc'],
-        'UTF-8'
-    );
 
-    // Required company name.
-    if ($company['company_name'] === '') {
-        $errors['company_name'] = 'La razón social es obligatoria.';
-    }
+// Normalize company legal name and Mexican tax identifier.
+$company['company_name'] = mb_strtoupper(
+    $company['company_name'],
+    'UTF-8'
+);
+
+$company['rfc'] = mb_strtoupper(
+    $company['rfc'],
+    'UTF-8'
+);
+
+// Required company name.
+if ($company['company_name'] === '') {
+    $errors['company_name'] = 'La razón social es obligatoria.';
+} elseif (mb_strlen($company['company_name'], 'UTF-8') > 255) {
+    $errors['company_name'] = 'La razón social excede la longitud permitida.';
+}
 
     // RFC structural validation.
     if (

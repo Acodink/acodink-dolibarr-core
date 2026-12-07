@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/modules.lib.php';
+
 /**
  * ACODINK Business Suite
  * Smart Installer v2.0
@@ -53,20 +55,12 @@ function acodinkVerifyConstant($db, string $name, string $expected, int $entity 
 function acodinkVerifyBusinessModules($db, array $modules): void
 {
     foreach (array_unique($modules) as $module) {
-        if (!preg_match('/^mod[A-Za-z0-9]+$/D', $module)) {
-            throw new RuntimeException('Identificador de módulo inválido.');
-        }
-        $file = DOL_DOCUMENT_ROOT.'/core/modules/'.$module.'.class.php';
-        if (!is_readable($file)) {
-            throw new RuntimeException('Módulo no disponible: '.$module);
-        }
-        require_once $file;
-        if (!class_exists($module)) {
-            throw new RuntimeException('Clase no disponible: '.$module);
-        }
-        $descriptor = new $module($db);
-        if (empty($descriptor->const_name) || !getDolGlobalString($descriptor->const_name)) {
-            throw new RuntimeException('Módulo no activo: '.$module);
+        try {
+            $descriptor = acodinkModuleDescriptor($db, $module);
+            acodinkAssertModuleEnabled($db, $descriptor, $module);
+        } catch (Throwable $e) {
+            acodinkLogModuleFailure($module, 'final-verification', $e);
+            throw $e;
         }
     }
 }

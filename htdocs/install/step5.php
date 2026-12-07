@@ -115,26 +115,26 @@ if (@file_exists($forcedfile)) {
 	$useforcedwizard = true;
 	include_once $forcedfile;
 	/**
-	 * @var int 	$force_install_noedit
-	 * @var ?string	$force_install_main_data_root
-	 * @var string	$force_install_databaserootlogin
-	 * @var string	$force_install_databaserootpass
-	 * @var string	$force_install_type
-	 * @var string	$force_install_dbserver
-	 * @var string	$force_install_database
-	 * @var string	$force_install_databaselogin
-	 * @var string	$force_install_databasepass
-	 * @var int 	$force_install_port
-	 * @var string	$force_install_prefix
-	 * @var bool	$force_install_createdatabase
-	 * @var bool	$force_install_createuser
-	 * @var string	$force_install_mainforcehttps
-	 * @var string	$force_install_distrib
-	 * @var string	$force_install_dolibarrlogin
-	 * @var bool	$force_install_mainforcehttps
-	 * @var bool	$force_install_lockinstall
-	 * @var string	$force_install_module
-	 */
+     * @var int 	$force_install_noedit
+     * @var ?string	$force_install_main_data_root
+     * @var string	$force_install_databaserootlogin
+     * @var string	$force_install_databaserootpass
+     * @var string	$force_install_type
+     * @var string	$force_install_dbserver
+     * @var string	$force_install_database
+     * @var string	$force_install_databaselogin
+     * @var string	$force_install_databasepass
+     * @var int 	$force_install_port
+     * @var string	$force_install_prefix
+     * @var bool	$force_install_createdatabase
+     * @var bool	$force_install_createuser
+     * @var string	$force_install_mainforcehttps
+     * @var string	$force_install_distrib
+     * @var string	$force_install_dolibarrlogin
+     * @var bool	$force_install_mainforcehttps
+     * @var bool	$force_install_lockinstall
+     * @var string	$force_install_module
+     */
 	'
 	@phan-var-force int $force_install_noedit
 	';
@@ -193,7 +193,7 @@ if ($acodinkSmartInstall) {
 
 // If install, check password and password_verification used to create admin account
 if ($action == "set") {		// Test on permissions not required here
-	if ($pass != $pass_verif) {
+	if ($acodinkSmartInstall ? $pass !== $pass_verif : $pass != $pass_verif) {
 		header("Location: step4.php?error=1&selectlang=$setuplang".(isset($login) ? '&login='.$login : ''));
 		exit;
 	}
@@ -230,6 +230,29 @@ if ($acodinkSmartInstall) {
             throw new RuntimeException(
                 'Método de instalación no permitido.'
             );
+        }
+
+        // ACODINK - Administrator password policy.
+        $acodinkPasswordError = '';
+
+        if ($pass !== $pass_verif) {
+            $acodinkPasswordError = 'Las contraseñas no coinciden.';
+        } elseif (mb_strlen($pass, 'UTF-8') < 8) {
+            $acodinkPasswordError =
+                'La contraseña debe contener al menos 8 caracteres.';
+        }
+
+        if ($acodinkPasswordError !== '') {
+            pHeader('Validación de contraseña', 'step5');
+
+            print '<div class="error">'
+                .htmlspecialchars($acodinkPasswordError, ENT_QUOTES, 'UTF-8')
+                .'</div>';
+
+            print '<p>Regresa al paso anterior y corrige la contraseña.</p>';
+
+            pFooter(1, $setuplang);
+            exit;
         }
 
         if ($versionfrom !== '' || $versionto !== '') {
@@ -298,6 +321,20 @@ if ($acodinkSmartInstall) {
     }
 }
 $morehtml = '';
+
+/* ==========================================================
+ * ACODINK - Prepare installation hardening authorization.
+ * ========================================================== */
+
+$acodinkHardeningToken = null;
+
+if ($acodinkSmartInstall) {
+    try {
+        $acodinkHardeningToken = acodinkIssueHardeningToken();
+    } catch (Throwable $e) {
+        error_log('ACODINK: hardening token generation failed.');
+    }
+}
 
 pHeader($langs->trans("DolibarrSetup"), "step5", 'set', '', '', 'main-inside main-inside-borderbottom no-bottom');
 print '<br>';
@@ -581,8 +618,11 @@ print '<div class="ok">'
         $success = 0;
         $error = 1;
 
+        error_log('ACODINK: business provisioning failed; exception='.get_class($e)
+            .' source='.basename($e->getFile()).':'.$e->getLine());
+
         dolibarr_install_syslog(
-'ACODINK: business provisioning failed',            LOG_ERR
+'ACODINK: business provisioning failed', LOG_ERR
         );
 
         print '<div class="error">'
@@ -611,10 +651,24 @@ if ($success && $acodinkSmartInstall) {
         print '<div class="ok">'
             .'Integridad de la instalación verificada correctamente.'
             .'</div>';
+        // Authorize filesystem protection only after successful finalization.
+        if ($acodinkHardeningToken !== null) {
+            try {
+acodinkAuthorizeHardening($acodinkHardeningToken);            } catch (Throwable $e) {
+                $acodinkHardeningToken = null;
+
+                error_log(
+                    'ACODINK: hardening authorization failed.'
+                );
+            }
+        }
 
     } catch (Throwable $e) {
         $success = 0;
         $error = 1;
+
+        error_log('ACODINK: installation finalization failed; exception='.get_class($e)
+            .' source='.basename($e->getFile()).':'.$e->getLine());
 
         dolibarr_install_syslog(
             'ACODINK: installation finalization failed',
@@ -859,17 +913,34 @@ if ($action == "set") {
 					$createlock = 1;
 				}
 			}
-			if (empty($createlock)) {
-				print '<div class="warning warningbackground">'.$langs->trans("WarningRemoveInstallDir")."</div>";
-			}
+            // ACODINK - Use the existing installer form for the final action.
+            $acodinkShowHardening = empty($createlock)
+                && $acodinkSmartInstall && $acodinkHardeningToken !== null;
+
+            if ($acodinkShowHardening) {
+                print '<div class="acodink-hardening">';
+                print '<h2>Protección de la instalación</h2>';
+                print '<p>Bloquea el instalador y verifica los permisos de configuración.</p>';
+                print '<input type="hidden" name="acodink_hardening_csrf" value="'
+                    .htmlspecialchars($acodinkHardeningToken, ENT_QUOTES, 'UTF-8').'">';
+                print '<button type="submit" class="button acodink-hardening-button" '
+                    .'formaction="hardening.php" formmethod="post">';
+                print '<i class="fas fa-shield-alt"></i> Proteger y finalizar instalación';
+                print '</button></div>';
+            } elseif (empty($createlock)) {
+                print '<div class="warning warningbackground">'
+                    .$langs->trans("WarningRemoveInstallDir").'</div>';
+            }
 
 			print "<br>";
 
-			print '<span class="opacitymedium">'.$langs->trans("YouNeedToPersonalizeSetup")."</span><br><br><br>";
+            if (!$acodinkShowHardening) {
+                print '<span class="opacitymedium">'.$langs->trans("YouNeedToPersonalizeSetup")."</span><br><br><br>";
 
-			print '<div class="center divlinktogotosetup"><a href="../admin/index.php?mainmenu=home&leftmenu=setup'.(isset($login) ? '&username='.urlencode($login) : '').'">';
-			print '<span class="fas fa-external-link-alt"></span> '.$langs->trans("GoToSetupArea");
-			print '</a></div><br><br>';
+                print '<div class="center divlinktogotosetup"><a href="../admin/index.php?mainmenu=home&leftmenu=setup'.(isset($login) ? '&username='.urlencode($login) : '').'">';
+                print '<span class="fas fa-external-link-alt"></span> '.$langs->trans("GoToSetupArea");
+                print '</a></div><br><br>';
+            }
 		} else {
 			// If here MAIN_VERSION_LAST_UPGRADE is not empty
 			print $langs->trans("VersionLastUpgrade").': <b><span class="ok">' . getDolGlobalString('MAIN_VERSION_LAST_UPGRADE').'</span></b><br>';

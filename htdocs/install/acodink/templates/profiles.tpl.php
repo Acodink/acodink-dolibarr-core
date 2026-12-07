@@ -5,8 +5,10 @@ $acodinkProfiles = acodinkWizardProfiles();
 ?>
 <section class="acodink-wizard" aria-labelledby="acodink-profile-title">
 <h3 id="acodink-profile-title">Perfil empresarial</h3>
-<p class="acodink-muted">Selecciona el giro de tu empresa. Vista previa sin activación.</p>
-<div class="acodink-profiles">
+<p class="acodink-muted">
+    Selecciona el perfil que mejor se adapte
+    a las actividades de tu empresa.
+</p><div class="acodink-profiles">
 <?php foreach ($acodinkProfiles as $id => $profile) { ?>
 <label class="acodink-profile">
 <input type="radio" name="acodink_business_profile" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>" data-count="<?= (int) $profile['count'] ?>" <?= $id === 'business' ? 'checked' : '' ?>>
@@ -15,4 +17,17 @@ $acodinkProfiles = acodinkWizardProfiles();
 <?php } ?>
 </div>
 <p class="acodink-summary" aria-live="polite"><strong id="acodink-module-count"><?= (int) $acodinkProfiles['business']['count'] ?></strong> módulos solicitados, más dependencias nativas.</p>
+
+<div class="acodink-module-notice">
+    <strong>Configuración flexible</strong>
+
+    <p>
+        Puedes agregar o desactivar módulos posteriormente
+        desde el menú de configuración de
+        ACODINK Business Suite, según las necesidades
+        de tu empresa y las dependencias del sistema.
+    </p>
+</div>
+
+
 </section>

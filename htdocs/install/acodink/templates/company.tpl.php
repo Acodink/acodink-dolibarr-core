@@ -22,12 +22,15 @@
     <div class="acodink-fields">
 
         <label>
-            Razón social
-            <input type="text"
-                   name="acodink_company_name"
-                   maxlength="255"
-                   required>
-        </label>
+    Razón social
+    <span class="acodink-required">*</span>
+
+    <input type="text"
+           name="acodink_company_name"
+           maxlength="255"
+           data-uppercase
+           required>
+</label>
 
         <label>
             Nombre comercial
@@ -37,11 +40,15 @@
         </label>
 
         <label>
-            RFC
-            <input type="text"
-                   name="acodink_rfc"
-                   maxlength="13">
-        </label>
+    RFC <small class="acodink-muted">(Opcional)</small>
+
+    <input type="text"
+           name="acodink_rfc"
+           maxlength="13"
+           data-uppercase
+           autocapitalize="characters"
+           spellcheck="false">
+</label>
 
         <label>
             Dirección

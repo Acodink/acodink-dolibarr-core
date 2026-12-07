@@ -9,3 +9,52 @@
 .acodink-profile:has(input:checked) { border-color:var(--success,#4ade80); background:#19392f; }
 .acodink-summary { padding:12px; background:#19392f; border-radius:8px; color:var(--success,#4ade80); }
 @media(max-width:650px) { .acodink-fields,.acodink-profiles { grid-template-columns:1fr; } }
+
+/* =========================================================
+   ACODINK - Interactive Form Validation
+   ========================================================= */
+
+.acodink-required {
+    color: #f87171;
+    font-weight: 600;
+    margin-left: 3px;
+}
+
+.acodink-password-feedback {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #9ba8b7;
+}
+
+.acodink-password-feedback.is-success {
+    color: #34d399;
+}
+
+.acodink-password-feedback.is-error {
+    color: #f87171;
+}
+
+#pass_verif[aria-invalid="true"] {
+    border-color: #f87171;
+}
+
+.acodink-module-notice {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: rgba(52, 211, 153, 0.06);
+    border: 1px solid rgba(52, 211, 153, 0.20);
+    border-radius: 8px;
+    color: #9ba8b7;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.acodink-module-notice strong {
+    color: #34d399;
+    font-weight: 600;
+}
+
+.acodink-module-notice p {
+    margin: 6px 0 0;
+}

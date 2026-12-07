@@ -23,13 +23,24 @@ function acodinkInstallerSession(): void
     }
 }
 
+/**
+ * Generate a single-use CSRF token for interactive installation.
+ */
 function acodinkIssueInstallerToken(): string
 {
     acodinkInstallerSession();
+
     $token = bin2hex(random_bytes(32));
+
     $_SESSION['acodink_install_token'] = $token;
     $_SESSION['acodink_install_expiry'] = time() + 1800;
-    session_write_close();
+
+    if (!session_write_close()) {
+        throw new RuntimeException(
+            'No se pudo guardar la sesión del instalador.'
+        );
+    }
+
     return $token;
 }
 
@@ -109,4 +120,91 @@ function acodinkRejectInstallerRequest(): never
     http_response_code(403);
     header('Content-Type: text/plain; charset=UTF-8');
     exit('Solicitud de instalación rechazada. Regresa al paso anterior y vuelve a intentarlo.');
+}
+/* 04. Single-use installation hardening authorization */
+
+/**
+ * Generate a pending hardening token.
+ * Keep the session open until installation succeeds.
+ */
+function acodinkIssueHardeningToken(): string
+{
+    acodinkInstallerSession();
+
+    $token = bin2hex(random_bytes(32));
+
+    $_SESSION['acodink_hardening_token'] = $token;
+    $_SESSION['acodink_hardening_expiry'] = time() + 900;
+    $_SESSION['acodink_hardening_ready'] = false;
+
+    return $token;
+}
+
+/**
+ * Authorize hardening only after successful installation.
+ */
+function acodinkAuthorizeHardening(string $token): void
+{
+    if (
+        session_status() !== PHP_SESSION_ACTIVE
+        || session_name() !== 'ACODINKINSTALL'
+    ) {
+        throw new RuntimeException(
+            'No existe una sesión activa de finalización.'
+        );
+    }
+
+    $expected = $_SESSION['acodink_hardening_token'] ?? null;
+
+    if (
+        !is_string($expected)
+        || !hash_equals($expected, $token)
+    ) {
+        session_write_close();
+
+        throw new RuntimeException(
+            'Token de finalización inválido.'
+        );
+    }
+
+    $_SESSION['acodink_hardening_ready'] = true;
+    $_SESSION['acodink_hardening_expiry'] = time() + 900;
+
+    if (!session_write_close()) {
+        throw new RuntimeException(
+            'No se pudo autorizar la finalización.'
+        );
+    }
+}
+
+function acodinkValidateHardeningToken(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        throw new RuntimeException('Método no permitido.');
+    }
+
+    acodinkInstallerSession();
+
+    $expected = $_SESSION['acodink_hardening_token'] ?? null;
+    $provided = $_POST['acodink_hardening_csrf'] ?? null;
+
+    $valid = is_string($expected)
+        && is_string($provided)
+        && ($_SESSION['acodink_hardening_ready'] ?? false) === true
+        && ($_SESSION['acodink_hardening_expiry'] ?? 0) >= time()
+        && hash_equals($expected, $provided);
+
+    if ($valid) {
+        unset(
+            $_SESSION['acodink_hardening_token'],
+            $_SESSION['acodink_hardening_expiry'],
+            $_SESSION['acodink_hardening_ready']
+        );
+    }
+
+    if (!session_write_close() || !$valid) {
+        throw new RuntimeException(
+            'Autorización de finalización inválida.'
+        );
+    }
 }
