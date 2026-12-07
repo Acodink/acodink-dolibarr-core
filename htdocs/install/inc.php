@@ -620,7 +620,7 @@ function pHeader($subtitle, $next, $action = 'set', $param = '', $forcejqueryurl
 
 	print '<div class="divlogoinstall" style="text-align:center">';
 	print '<div class="acodink-brand">ACODINK</div><div class="acodink-product">BUSINESS SUITE</div>';
-	print '<span class="opacitymedium">'.DOL_VERSION.'</span>';
+	print '<span class="opacitymedium">'.ACODINK_APPLICATION_VERSION.'</span>';
 	print '</div><br>';
 
 	print '<span class="titre">';

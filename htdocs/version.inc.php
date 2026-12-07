@@ -67,7 +67,7 @@ if (!defined('ACODINK_APPLICATION_SHORTNAME')) {
 }
 
 if (!defined('ACODINK_APPLICATION_VERSION')) {
-    define('ACODINK_APPLICATION_VERSION', '1.8.0');
+    define('ACODINK_APPLICATION_VERSION', '2.0.0');
 }
 
 
