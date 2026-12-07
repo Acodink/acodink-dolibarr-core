@@ -9,7 +9,7 @@ $acodinkProfiles = acodinkWizardProfiles();
 <div class="acodink-profiles">
 <?php foreach ($acodinkProfiles as $id => $profile) { ?>
 <label class="acodink-profile">
-<input type="radio" name="acodink_preview_profile" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>" data-count="<?= (int) $profile['count'] ?>" <?= $id === 'business' ? 'checked' : '' ?>>
+<input type="radio" name="acodink_business_profile" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>" data-count="<?= (int) $profile['count'] ?>" <?= $id === 'business' ? 'checked' : '' ?>>
 <span><strong><?= htmlspecialchars(ucfirst($id), ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars($profile['label'], ENT_QUOTES, 'UTF-8') ?></small></span>
 </label>
 <?php } ?>
