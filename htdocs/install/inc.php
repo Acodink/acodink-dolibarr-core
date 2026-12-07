@@ -576,7 +576,7 @@ function pHeader($subtitle, $next, $action = 'set', $param = '', $forcejqueryurl
 	print '<head>'."\n";
 	print '<meta charset="'.$conf->file->character_set_client.'">'."\n";
 	print '<meta name="viewport" content="width=device-width, initial-scale=1.0">'."\n";
-	print '<meta name="generator" content="Dolibarr installer">'."\n";
+	print '<meta name="generator" content="ACODINK Business Suite Installer">'."\n";
 	print '<link rel="stylesheet" type="text/css" href="default.css">'."\n";
 	print '<link rel="stylesheet" type="text/css" href="../public/theme/common/fontawesome-5/css/all.min.css?layout=classic">'."\n";
 
@@ -599,13 +599,15 @@ function pHeader($subtitle, $next, $action = 'set', $param = '', $forcejqueryurl
 		print '<script type="text/javascript" src="../public/includes/jquery/js/jquery-ui.min.js"></script>'."\n";
 	}
 
-	print '<title>'.$langs->trans("DolibarrSetup").'</title>'."\n";
-	print '</head>'."\n";
+// ACODINK - Corporate installer identity.
+print '<title>ACODINK Business Suite | Instalador</title>'."\n";
+print '<link rel="icon" type="image/x-icon" href="../favicon.ico">'."\n";	print '<link rel="stylesheet" href="assets/css/acodink-installer.css">';
+    print '</head>'."\n";
 
 	print '<body>'."\n";
 
 	print '<div class="divlogoinstall" style="text-align:center">';
-	print '<img class="imglogoinstall" src="../theme/dolibarr_logo.svg" alt="Dolibarr logo" width="300px"><br>';
+	print '<div class="acodink-brand">ACODINK</div><div class="acodink-product">BUSINESS SUITE</div>';
 	print '<span class="opacitymedium">'.DOL_VERSION.'</span>';
 	print '</div><br>';
 
@@ -613,7 +615,7 @@ function pHeader($subtitle, $next, $action = 'set', $param = '', $forcejqueryurl
 	if ($subtitle) {
 		print $subtitle;
 	} else {
-		print $langs->trans("DolibarrSetup");
+		print "ACODINK Business Suite";
 	}
 	print '</span>'."\n";
 
@@ -695,7 +697,10 @@ function pFooter($nonext = 0, $setuplang = '', $jscheckfunction = '', $withpleas
 		print "\n";
 	}
 
-	print '</body>'."\n";
+	print '<footer class="acodink-footer">';
+    print 'ACODINK S.A. de C.V. | Basado en Dolibarr ERP/CRM';
+    print '</footer>';
+    print '</body>'."\n";
 	print '</html>'."\n";
 }
 
