@@ -465,6 +465,10 @@ readfile(__DIR__.'/acodink/css/cards.css');
 echo "\n";
 readfile(__DIR__.'/acodink/css/tabs.css');
 
+// 08. Corporate Select2 Components
+echo "\n";
+readfile(__DIR__.'/acodink/css/select2.css');
+
 echo "\n";
 echo "\n";
 

@@ -599,10 +599,18 @@ function pHeader($subtitle, $next, $action = 'set', $param = '', $forcejqueryurl
 		print '<script type="text/javascript" src="../public/includes/jquery/js/jquery-ui.min.js"></script>'."\n";
 	}
 
-// ACODINK - Corporate installer identity.
-print '<title>ACODINK Business Suite | Instalador</title>'."\n";
-print '<link rel="icon" type="image/x-icon" href="../favicon.ico">'."\n";	print '<link rel="stylesheet" href="assets/css/acodink-installer.css">';
-    print '</head>'."\n";
+	// ACODINK - Corporate installer identity.
+	print '<title>ACODINK Business Suite | Instalador</title>'."\n";
+	print '<link rel="icon" type="image/x-icon" href="../favicon.ico">'."\n";
+
+	// ACODINK - Corporate installer styles.
+	print '<link rel="stylesheet" href="assets/css/acodink-installer.css">'."\n";
+
+	// ACODINK - Smart Installer assets.
+	print '<link rel="stylesheet" href="assets/css/acodink-wizard.css">'."\n";
+	print '<script defer src="assets/js/acodink-wizard.js"></script>'."\n";
+
+	print '</head>'."\n";
 
 	print '<body>'."\n";
 

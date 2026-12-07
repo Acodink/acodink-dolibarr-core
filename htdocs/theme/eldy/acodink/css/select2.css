@@ -1,0 +1,103 @@
+/* ==========================================================
+ * ACODINK BUSINESS SUITE
+ * Enterprise UI - Select2 Components
+ * Version: 2.0.0 Alpha
+ * ========================================================== */
+
+
+/* 01. Dropdown container ================================= */
+
+.select2-dropdown {
+    background-color: #1B222A;
+    color: #E8EDF3;
+    border: 1px solid #45515E;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+/* 02. Search field ======================================== */
+
+.select2-container--default
+.select2-search--dropdown .select2-search__field {
+    background-color: #151A20;
+    color: #E8EDF3;
+    border: 1px solid #45515E;
+    border-radius: 6px;
+    outline: none;
+}
+
+.select2-container--default
+.select2-search--dropdown .select2-search__field:focus {
+    border-color: #34D399;
+}
+
+
+/* 03. Standard options ==================================== */
+
+.select2-container--default .select2-results__option {
+    background-color: transparent;
+    color: #E8EDF3;
+    padding: 9px 12px;
+}
+
+
+/* 04. Selected option ===================================== */
+
+.select2-container--default
+.select2-results__option[aria-selected="true"] {
+    background-color: #19392F;
+    color: #34D399;
+}
+
+.select2-container--default
+.select2-results__option[aria-selected="true"] span {
+    color: #34D399;
+}
+
+
+/* 05. Highlighted option ================================== */
+
+.select2-container--default
+.select2-results__option--highlighted[aria-selected] {
+    background-color: #242D36;
+    color: #E8EDF3;
+}
+
+.select2-container--default
+.select2-results__option--highlighted[aria-selected] span {
+    color: #E8EDF3 !important;
+}
+
+
+/* 06. Selected and highlighted ============================ */
+
+.select2-container--default
+.select2-results__option--highlighted[aria-selected="true"] {
+    background-color: #19392F;
+    color: #34D399;
+}
+
+.select2-container--default
+.select2-results__option--highlighted[aria-selected="true"] span {
+    color: #34D399 !important;
+}
+
+
+/* 07. Disabled options ==================================== */
+
+.select2-container--default
+.select2-results__option[aria-disabled="true"] {
+    color: #9BA8B7;
+    opacity: 0.55;
+}
+
+
+/* 08. Scrollbar =========================================== */
+
+.select2-results__options {
+    scrollbar-width: thin;
+    scrollbar-color: #45515E #151A20;
+}
+
+/* END - ACODINK SELECT2 =================================== */

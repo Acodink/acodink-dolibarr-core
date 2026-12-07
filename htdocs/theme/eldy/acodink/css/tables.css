@@ -27,3 +27,65 @@ table.liste > tbody > tr.evenodd > td {
         background-color: #242D36;
     }
 }
+/* ==========================================================
+ * 04. Corporate Form Separators
+ * ACODINK Dark - Enterprise Forms
+ * ========================================================== */
+
+/* Form table separators */
+table.noborder.editmode > tbody > tr.oddeven,
+table.noborder.editmode > tbody > tr.oddeven > td {
+    border-color: #2B343E;
+}
+
+/* Standard list separators */
+table.noborder > tbody > tr.oddeven,
+table.noborder > tbody > tr.oddeven > td,
+table.liste > tbody > tr.oddeven {
+    border-color: #2B343E;
+}
+
+/* Form section headers */
+table.noborder.editmode > tbody > tr.liste_titre,
+table.noborder.editmode > tbody > tr.liste_titre > td,
+table.noborder.editmode > tbody > tr.liste_titre > th {
+    border-color: #2B343E;
+}
+
+/* ==========================================================
+ * 05. Native Table Separator Overrides
+ * ACODINK Dark - Enterprise UI
+ * ========================================================== */
+
+@media screen {
+
+    /* Separadores de filas pares e impares */
+    .noborder > tbody > tr:nth-child(even):not(:last-of-type) td:not(.liste_titre),
+    .liste > tbody > tr:nth-child(even):not(:last-of-type) td:not(.liste_titre),
+    .noborder > tbody > tr:nth-child(odd):not(:last-child) td:not(.liste_titre),
+    .liste > tbody > tr:nth-child(odd):not(:last-child) td:not(.liste_titre) {
+        border-bottom-color: #2B343E;
+    }
+
+    /* Separadores de fichas empresariales */
+    div.tabBar .fichecenter table.border > tbody > tr > td,
+    div.tabBar .fichecenter div.border div div.tagtd,
+    div.tabBar div.border div div.tagtd {
+        border-bottom-color: #2B343E;
+    }
+
+    /* Compatibilidad con tablas tradicionales */
+    tr.pair td,
+    tr.impair td,
+    form.impair div.tagtd,
+    form.pair div.tagtd,
+    div.impair div.tagtd,
+    div.pair div.tagtd {
+        border-bottom-color: #2B343E;
+    }
+
+}
+
+/* END - Native Table Separator Overrides */
+
+/* END - Corporate Form Separators */

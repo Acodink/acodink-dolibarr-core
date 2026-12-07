@@ -283,6 +283,53 @@ body .acodink-footer {
     border-top: 1px solid var(--border);
     margin-top: 20px;
 }
+/* 11.1. Pantalla final y mensajes de instalación ====================== */
+
+/* Mensajes informativos */
+body #divinstall .info {
+    background: #14291e !important;
+    color: var(--success) !important;
+    border: 1px solid #28583b !important;
+    border-radius: var(--radius-control);
+    padding: 16px 20px;
+    opacity: 1 !important;
+}
+
+/* Advertencias de seguridad */
+body #divinstall .warningbackground {
+    background: #2c2415 !important;
+    color: #fde68a !important;
+    border: 1px solid #785b19 !important;
+    border-radius: var(--radius-control);
+    padding: 16px 20px;
+    line-height: 1.7;
+}
+
+/* Botón de acceso a la plataforma */
+body #divinstall .divlinktogotosetup {
+    text-align: center;
+    margin: 24px 0;
+}
+
+body #divinstall .divlinktogotosetup a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--success) !important;
+    color: var(--bg) !important;
+    border: 1px solid var(--success);
+    border-radius: var(--radius-control);
+    padding: 14px 28px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease;
+}
+
+body #divinstall .divlinktogotosetup a:hover {
+    background: #86efac !important;
+    color: var(--bg) !important;
+}
 
 /* 12. Adaptación a pantallas pequeñas ================================ */
 @media (max-width: 768px) {

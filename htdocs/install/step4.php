@@ -100,7 +100,16 @@ if ($db->ok) {
 	print '<input type="password" id="pass" name="pass" autocomplete="new-password" minlength="8" value="'. (!empty($force_install_dolibarrpassword) ? '**********' : '').'"'.(@$force_install_noedit == 2 && !empty($force_install_dolibarrpassword) ? ' disabled' : '').'></td></tr>';
 	print '<tr><td><label for="pass_verif">'.$langs->trans("PasswordRetype").' :</label></td><td>';
 	print '<input type="password" id="pass_verif" name="pass_verif" autocomplete="new-password" minlength="8" value="'.(!empty($force_install_dolibarrpassword) ? '**********' : '').'"'.(@$force_install_noedit == 2 && !empty($force_install_dolibarrpassword) ? ' disabled' : '').'></td></tr>';
-	print '</table>';
+		print '</table>';
+
+	// ACODINK - Smart Installer.
+	// Display company settings and business profiles.
+	// Preserve CLI and automated installation compatibility.
+	if (PHP_SAPI !== 'cli' && !$useforcedwizard) {
+		require_once __DIR__.'/acodink/lib/wizard.lib.php';
+		require __DIR__.'/acodink/templates/company.tpl.php';
+		require __DIR__.'/acodink/templates/profiles.tpl.php';
+	}
 
 	if (GETPOSTINT("error") == 1) {
 		print '<br>';
