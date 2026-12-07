@@ -154,3 +154,32 @@ function acodinkCompanyConstants(array $company): array
         'ACODINK_COMPANY_TRADE_NAME' => $company['trade_name'],
     ];
 }
+/* ==========================================================
+ * 04. Native configuration persistence
+ * ========================================================== */
+
+function acodinkPersistConstants(
+    $db,
+    array $constants,
+    int $entity = 1
+): void
+{
+    foreach ($constants as $name => $value) {
+
+        $result = dolibarr_set_const(
+            $db,
+            $name,
+            (string) $value,
+            'chaine',
+            0,
+            '',
+            $entity
+        );
+
+        if ($result !== 1) {
+            throw new RuntimeException(
+                'No se pudo guardar la configuración: '.$name
+            );
+        }
+    }
+}

@@ -160,6 +160,19 @@ dolibarr_install_syslog("--- step5: entering step5.php page ".$versionfrom." ".$
 
 $error = 0;
 
+/* ==========================================================
+ * ACODINK Smart Installer v2.0
+ * 01. Interactive installation context
+ * ========================================================== */
+
+$acodinkInstallation = null;
+
+$acodinkSmartInstall = (
+    PHP_SAPI !== 'cli'
+    && !$useforcedwizard
+    && $action === 'set'
+);
+
 
 /*
  *	Actions
@@ -191,7 +204,80 @@ if ($action == "set") {		// Test on permissions not required here
 /*
  *	View
  */
+/* ==========================================================
+ * ACODINK Smart Installer v2.0
+ * 02. Validate provisioning request
+ * ========================================================== */
 
+if ($acodinkSmartInstall) {
+
+    try {
+
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            throw new RuntimeException(
+                'Método de instalación no permitido.'
+            );
+        }
+
+        require_once __DIR__
+            .'/acodink/lib/provisioning.lib.php';
+
+        $acodinkInstallation = acodinkPrepareInstallation(
+            $_POST,
+            DOL_DOCUMENT_ROOT.'/core/modules'
+        );
+
+        if (!$acodinkInstallation['valid']) {
+
+            pHeader(
+                'Validación empresarial',
+                'step5'
+            );
+
+            print '<div class="error">';
+
+            foreach ($acodinkInstallation['errors'] as $message) {
+
+                print '<p>'
+                    .htmlspecialchars(
+                        $message,
+                        ENT_QUOTES,
+                        'UTF-8'
+                    )
+                    .'</p>';
+            }
+
+            print '</div>';
+
+            print '<p>Regresa al paso anterior '
+                .'y corrige los datos empresariales.</p>';
+
+            pFooter(1, $setuplang);
+            exit;
+        }
+
+
+
+    } catch (Throwable $e) {
+
+        dolibarr_install_syslog(
+            'ACODINK: provisioning validation failed',
+            LOG_ERR
+        );
+
+        pHeader(
+            'Error de configuración',
+            'step5'
+        );
+
+        print '<div class="error">'
+            .'No fue posible preparar la instalación empresarial.'
+            .'</div>';
+
+        pFooter(1, $setuplang);
+        exit;
+    }
+}
 $morehtml = '';
 
 pHeader($langs->trans("DolibarrSetup"), "step5", 'set', '', '', 'main-inside main-inside-borderbottom no-bottom');
@@ -242,10 +328,87 @@ if ($action == "set" || empty($action) || preg_match('/upgrade/i', $action)) {
 	include_once DOL_DOCUMENT_ROOT.'/core/class/hookmanager.class.php';
 	$hookmanager = new HookManager($db);
 
-	$ok = 0;
+	$$ok = 0;
 
-	// If first install
-	if ($action == "set") {
+/* ==========================================================
+ * ACODINK Smart Installer v2.0
+ * 03. Fresh installation safety check
+ * ========================================================== */
+
+if ($acodinkSmartInstall) {
+    try {
+        if (!$db->connected) {
+            throw new RuntimeException(
+                'No existe conexión con la base de datos.'
+            );
+        }
+
+        // Verify existing users.
+        $sql = "SELECT COUNT(*) AS total";
+        $sql .= " FROM ".MAIN_DB_PREFIX."user";
+
+        $resql = $db->query($sql);
+
+        if (!$resql) {
+            throw new RuntimeException(
+                'No se pudo verificar la base de datos.'
+            );
+        }
+
+        $row = $db->fetch_object($resql);
+        $db->free($resql);
+
+        if (!$row || (int) $row->total !== 0) {
+            throw new RuntimeException(
+                'La base de datos contiene usuarios existentes.'
+            );
+        }
+
+        // Verify incomplete installation marker.
+        $sql = "SELECT COUNT(*) AS total";
+        $sql .= " FROM ".MAIN_DB_PREFIX."const";
+        $sql .= " WHERE ".$db->decrypt('name');
+        $sql .= " = 'MAIN_NOT_INSTALLED'";
+
+        $resql = $db->query($sql);
+
+        if (!$resql) {
+            throw new RuntimeException(
+                'No se pudo verificar el estado de instalación.'
+            );
+        }
+
+        $row = $db->fetch_object($resql);
+        $db->free($resql);
+
+        if (!$row || (int) $row->total < 1) {
+            throw new RuntimeException(
+                'La base de datos no está preparada '
+                .'para una instalación nueva.'
+            );
+        }
+
+    } catch (Throwable $e) {
+
+        dolibarr_install_syslog(
+            'ACODINK: fresh installation safety check failed',
+            LOG_ERR
+        );
+
+        print '<div class="error">'
+            .'No se puede continuar con una instalación nueva. '
+            .'Verifica el estado de la base de datos.'
+            .'</div>';
+
+        $db->close();
+
+        pFooter(1, $setuplang);
+        exit;
+    }
+}
+
+// If first install
+if ($action == "set") {
 		// Active module user
 		$modName = 'modUser';
 		$file = $modName.".class.php";
@@ -330,7 +493,41 @@ if ($action == "set" || empty($action) || preg_match('/upgrade/i', $action)) {
 					print $langs->trans("ErrorGoBackAndCorrectParameters").'<br><br>';
 				}
 			}
+/* ==========================================================
+ * ACODINK Smart Installer v2.0
+ * 04. Apply business configuration
+ * ========================================================== */
 
+if ($success && $acodinkSmartInstall) {
+
+    try {
+
+        acodinkApplyBusinessConfiguration(
+            $db,
+            $conf,
+            $langs,
+            $acodinkInstallation
+        );
+
+        print '<div class="ok">'
+            .'Configuración empresarial guardada correctamente.'
+            .'</div>';
+
+    } catch (Throwable $e) {
+
+        $success = 0;
+        $error = 1;
+
+        dolibarr_install_syslog(
+            'ACODINK: business configuration failed',
+            LOG_ERR
+        );
+
+        print '<div class="error">'
+            .'No fue posible completar la configuración empresarial.'
+            .'</div>';
+    }
+}
 			if ($success) {
 				// Insert MAIN_VERSION_FIRST_INSTALL in a dedicated transaction. So if it fails (when first install was already done), we can do other following requests.
 				$db->begin();
