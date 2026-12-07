@@ -424,9 +424,33 @@ print 'getDolGlobalString("THEME_SATURATE_RATIO")='.getDolGlobalString('THEME_SA
 print '*/'."\n";
 
 
-// Include the global.inc.php that include the badges, btn, info-box, dropdown, progress...
+// Load native Dolibarr stylesheet components.
 require __DIR__.'/global.inc.php';
 
+/* ==========================================================
+ * ACODINK BUSINESS SUITE
+ * Enterprise UI - ACODINK Dark v1.6.0
+ * ========================================================== */
+
+// 01. Corporate Icon System - Lucide
+echo "\n";
+readfile(__DIR__.'/acodink/css/icons.css');
+
+// 02. Corporate Calendar Design System
+echo "\n";
+readfile(__DIR__.'/acodink/css/calendar.css');
+echo "\n";
+
+// 03. Corporate Login Design System
+echo "\n";
+readfile(__DIR__.'/acodink/css/login.css');
+echo "\n";
+
+/* ==========================================================
+ * END - ACODINK ENTERPRISE UI
+ * ========================================================== */
+
+// Close database connection.
 if (is_object($db)) {
-	$db->close();
+    $db->close();
 }

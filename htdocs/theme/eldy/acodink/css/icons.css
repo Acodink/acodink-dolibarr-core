@@ -1,0 +1,640 @@
+/* ==========================================================
+   ACODINK BUSINESS SUITE
+   Corporate Icon System v1.5.2
+   Library: Lucide SVG
+   ========================================================== */
+
+/* 01. DESIGN TOKENS */
+
+:root {
+    /* Corporate colors */
+
+    --acodink-icon-primary: #34D399;
+    --acodink-icon-secondary: #9BA8B7;
+    --acodink-icon-danger: #F87171;
+    --acodink-icon-warning: #FBBF24;
+    --acodink-icon-info: #60A5FA;
+
+    /* Standard icon sizes */
+
+    --acodink-icon-sm: 16px;
+    --acodink-icon-md: 18px;
+    --acodink-icon-lg: 22px;
+    --acodink-icon-xl: 24px;
+}
+/* ==========================================================
+   04. MAIN NAVIGATION
+   ACODINK Dark v1.5.1
+   ========================================================== */
+
+/* Icon mapping */
+
+.topmenuimage.commercial {
+    --acodink-menu-icon: url("acodink/icons/briefcase-business.svg");
+}
+
+.topmenuimage.billing {
+    --acodink-menu-icon: url("acodink/icons/wallet.svg");
+}
+
+#mainmenutd_bank .topmenuimage {
+    --acodink-menu-icon: url("acodink/icons/landmark.svg");
+}
+
+#mainmenutd_accountancy .topmenuimage {
+    --acodink-menu-icon: url("acodink/icons/calculator.svg");
+}
+
+#mainmenutd_agenda .topmenuimage {
+    --acodink-menu-icon: url("acodink/icons/calendar-days.svg");
+}
+
+#mainmenutd_tools .topmenuimage {
+    --acodink-menu-icon: url("acodink/icons/wrench.svg");
+}
+
+/* Additional standard modules - pending verification */
+
+.topmenuimage.home {
+    --acodink-menu-icon: url("acodink/icons/house.svg");
+}
+
+.topmenuimage.companies {
+    --acodink-menu-icon: url("acodink/icons/users.svg");
+}
+
+.topmenuimage.products {
+    --acodink-menu-icon: url("acodink/icons/package.svg");
+}
+
+/* SVG renderer for mapped menu entries */
+
+.topmenuimage:is(
+    .home,
+    .companies,
+    .products,
+    .commercial,
+    .billing
+),
+:is(
+    #mainmenutd_bank,
+    #mainmenutd_accountancy,
+    #mainmenutd_agenda,
+    #mainmenutd_tools
+) .topmenuimage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: none;
+}
+
+/* Hide original mapped icons */
+
+.topmenuimage:is(
+    .home,
+    .companies,
+    .products,
+    .commercial,
+    .billing
+) > span,
+:is(
+    #mainmenutd_bank,
+    #mainmenutd_accountancy,
+    #mainmenutd_agenda,
+    #mainmenutd_tools
+) .topmenuimage > span {
+    display: none;
+}
+
+/* Render Lucide SVG */
+
+.topmenuimage:is(
+    .home,
+    .companies,
+    .products,
+    .commercial,
+    .billing
+)::before,
+:is(
+    #mainmenutd_bank,
+    #mainmenutd_accountancy,
+    #mainmenutd_agenda,
+    #mainmenutd_tools
+) .topmenuimage::before {
+    content: "";
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    background-color: #34D399;
+
+    mask-image: var(--acodink-menu-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    flex-shrink: 0;
+}
+
+/* Disabled modules */
+
+.topmenuimage.tmenudisabled::before {
+    opacity: 0.4;
+}
+
+/* Responsive navigation */
+
+@media (max-width: 768px) {
+    .topmenuimage::before {
+        max-width: 18px;
+        max-height: 18px;
+    }
+}
+/* ==========================================================
+   05. DASHBOARD ICONS
+   ACODINK Dark v1.5.2
+   ========================================================== */
+
+/* 05.01 - Operational modules */
+
+.fa-dol-action {
+    --acodink-dashboard-icon: url("acodink/icons/calendar-days.svg");
+}
+
+.fa-dol-project {
+    --acodink-dashboard-icon: url("acodink/icons/folder-kanban.svg");
+}
+
+.fa-dol-propal,
+.fa-dol-supplier_proposal {
+    --acodink-dashboard-icon: url("acodink/icons/file-pen-line.svg");
+}
+
+.fa-dol-commande {
+    --acodink-dashboard-icon: url("acodink/icons/clipboard-list.svg");
+}
+
+.fa-dol-order_supplier {
+    --acodink-dashboard-icon: url("acodink/icons/truck.svg");
+}
+
+.fa-dol-facture,
+.fa-dol-invoice_supplier {
+    --acodink-dashboard-icon: url("acodink/icons/receipt-text.svg");
+}
+
+.fa-dol-contrat {
+    --acodink-dashboard-icon: url("acodink/icons/file-signature.svg");
+}
+
+.fa-dol-ticket {
+    --acodink-dashboard-icon: url("acodink/icons/ticket.svg");
+}
+
+/* 05.02 - Financial modules */
+
+.fa-dol-bank_account {
+    --acodink-dashboard-icon: url("acodink/icons/landmark.svg");
+}
+
+.fa-dol-expensereport {
+    --acodink-dashboard-icon: url("acodink/icons/wallet.svg");
+}
+
+/* 05.03 - Human resources and inventory */
+
+.fa-dol-member {
+    --acodink-dashboard-icon: url("acodink/icons/users.svg");
+}
+
+.fa-dol-holiday {
+    --acodink-dashboard-icon: url("acodink/icons/calendar-check.svg");
+}
+
+.fa-dol-cubes {
+    --acodink-dashboard-icon: url("acodink/icons/boxes.svg");
+}
+
+/* 05.04 - SVG renderer */
+
+.opened-dash-board-wrap .info-box-icon > i:is(
+    .fa-dol-action,
+    .fa-dol-project,
+    .fa-dol-propal,
+    .fa-dol-supplier_proposal,
+    .fa-dol-commande,
+    .fa-dol-order_supplier,
+    .fa-dol-facture,
+    .fa-dol-invoice_supplier,
+    .fa-dol-contrat,
+    .fa-dol-ticket,
+    .fa-dol-bank_account,
+    .fa-dol-expensereport,
+    .fa-dol-member,
+    .fa-dol-holiday,
+    .fa-dol-cubes
+)::before {
+    content: "";
+    display: inline-block;
+
+width: var(--acodink-icon-lg, 22px);
+height: var(--acodink-icon-lg, 22px);
+
+    background-color: #34D399;
+
+    mask-image: var(--acodink-dashboard-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    vertical-align: middle;
+}
+
+/* END - Dashboard Icons */
+/* ==========================================================
+   06. DATABASE STATISTICS
+   ACODINK Dark v1.5.3
+   ========================================================== */
+
+/* 06.01 - Statistics layout */
+
+.tdwidgetstate {
+    padding: 14px !important;
+}
+
+.tdwidgetstate > a.thumbstat[href] {
+    display: inline-block;
+    width: 30%;
+    min-width: 105px;
+    margin: 4px;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+/* Remove legacy empty spacers */
+
+.tdwidgetstate > a.thumbstat:not([href]) {
+    display: none;
+}
+
+/* 06.02 - Statistics cards */
+
+.tdwidgetstate .boxstats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100px;
+    height: auto;
+
+    padding: 12px 6px;
+    margin: 0;
+    box-sizing: border-box;
+
+    background: #151A20;
+    border: 1px solid #2B343E;
+    border-radius: 10px;
+    box-shadow: none;
+
+    transition: background-color 0.2s,
+                border-color 0.2s;
+}
+
+.tdwidgetstate .boxstats:hover {
+    background: #1B222A;
+    border-color: #34D399;
+}
+
+.tdwidgetstate .boxstats > br {
+    display: none;
+}
+
+/* 06.03 - Labels */
+
+.tdwidgetstate .boxstatstext {
+    order: 2;
+
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+
+    color: #9BA8B7;
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: center;
+}
+
+/* 06.04 - Numeric indicators */
+
+.tdwidgetstate span.boxstatsindicator {
+    order: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: #E8EDF3;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 06.05 - Lucide icon mapping */
+
+/* Users and contacts */
+
+.tdwidgetstate a[href*="/user/list.php"],
+.tdwidgetstate a[href*="/adherents/list.php"],
+.tdwidgetstate a[href*="/contact/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/users.svg");
+}
+
+/* Customers and prospects */
+
+.tdwidgetstate a[href*="/societe/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/briefcase-business.svg");
+}
+
+/* Suppliers */
+
+.tdwidgetstate a[href*="/societe/list.php?type=f"] {
+    --acodink-stat-icon:
+        url("acodink/icons/truck.svg");
+}
+
+/* Products and services */
+
+.tdwidgetstate a[href*="/product/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/package.svg");
+}
+
+/* Commercial proposals */
+
+.tdwidgetstate a[href*="/comm/propal/list.php"],
+.tdwidgetstate a[href*="/supplier_proposal/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/file-pen-line.svg");
+}
+
+/* Customer orders */
+
+.tdwidgetstate a[href*="/commande/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/clipboard-list.svg");
+}
+
+/* Supplier orders */
+
+.tdwidgetstate a[href*="/fourn/commande/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/truck.svg");
+}
+
+/* Customer and supplier invoices */
+
+.tdwidgetstate a[href*="/facture/list.php"] {
+    --acodink-stat-icon:
+        url("acodink/icons/receipt-text.svg");
+}
+
+/* 06.06 - Mapped statistics selector */
+
+.tdwidgetstate a:is(
+    [href*="/user/list.php"],
+    [href*="/adherents/list.php"],
+    [href*="/contact/list.php"],
+    [href*="/societe/list.php"],
+    [href*="/product/list.php"],
+    [href*="/comm/propal/list.php"],
+    [href*="/supplier_proposal/list.php"],
+    [href*="/commande/list.php"],
+    [href*="/facture/list.php"]
+) span.boxstatsindicator > :is(span, i, img, svg) {
+    display: none;
+}
+
+/* 06.07 - SVG renderer */
+
+.tdwidgetstate a:is(
+    [href*="/user/list.php"],
+    [href*="/adherents/list.php"],
+    [href*="/contact/list.php"],
+    [href*="/societe/list.php"],
+    [href*="/product/list.php"],
+    [href*="/comm/propal/list.php"],
+    [href*="/supplier_proposal/list.php"],
+    [href*="/commande/list.php"],
+    [href*="/facture/list.php"]
+) span.boxstatsindicator::before {
+    content: "";
+    display: block;
+
+    width: var(--acodink-icon-xl, 24px);
+    height: var(--acodink-icon-xl, 24px);
+
+    background-color: var(
+        --acodink-icon-primary,
+        #34D399
+    );
+
+    mask-image: var(--acodink-stat-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* 06.08 - Keyboard accessibility */
+
+.tdwidgetstate a.thumbstat:focus-visible {
+    outline: 2px solid #34D399;
+    outline-offset: 2px;
+    border-radius: 10px;
+}
+
+/* 06.09 - Responsive layout */
+
+@media (max-width: 768px) {
+    .tdwidgetstate > a.thumbstat[href] {
+        width: 45%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tdwidgetstate .boxstats {
+        transition: none;
+    }
+}
+
+/* END - Database Statistics */
+/* ==========================================================
+   07. SIDEBAR ICON SYSTEM
+   ACODINK Dark v1.5.4
+   ========================================================== */
+
+/* 07.01 - Dashboard */
+
+.side-nav .menu_titre .fa-chart-bar {
+    --acodink-sidebar-icon: url("acodink/icons/layout-dashboard.svg");
+}
+
+/* 07.02 - Configuration */
+
+.side-nav .menu_titre .fa-tools {
+    --acodink-sidebar-icon: url("acodink/icons/settings.svg");
+}
+
+/* 07.03 - Administration */
+
+.side-nav .menu_titre .fa-server {
+    --acodink-sidebar-icon: url("acodink/icons/server.svg");
+}
+
+/* 07.04 - Users and groups */
+
+.side-nav .menu_titre .fa-user {
+    --acodink-sidebar-icon: url("acodink/icons/users.svg");
+}
+
+/* 07.05 - SVG renderer */
+
+.side-nav .menu_titre :is(
+    .fa-chart-bar,
+    .fa-tools,
+    .fa-server,
+    .fa-user
+)::before {
+    content: "";
+    display: inline-block;
+
+    width: 18px;
+    height: 18px;
+
+    background-color: #34D399;
+
+    mask-image: var(--acodink-sidebar-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    vertical-align: middle;
+}
+
+/* 07.06 - Disabled menu entries */
+
+.side-nav .menu_titre .vmenudisabled :is(
+    .fa-chart-bar,
+    .fa-tools,
+    .fa-server,
+    .fa-user
+)::before {
+    opacity: 0.4;
+}
+
+/* END - Sidebar Icon System */
+
+/* ==========================================================
+   ACODINK BUSINESS SUITE
+   FORM ICON SYSTEM
+   Version 1.5.5
+   ========================================================== */
+
+/* 01. Icon mapping */
+
+.pictofixedwidth.fa-building {
+    --acodink-form-icon: url("acodink/icons/building-2.svg");
+}
+
+.pictofixedwidth.fa-calendar-alt {
+    --acodink-form-icon: url("acodink/icons/calendar-days.svg");
+}
+
+.pictofixedwidth.fa-money-check-alt {
+    --acodink-form-icon: url("acodink/icons/credit-card.svg");
+}
+
+.pictofixedwidth.fa-university {
+    --acodink-form-icon: url("acodink/icons/landmark.svg");
+}
+
+.pictofixedwidth.fa-question,
+.pictofixedwidth.fa-question-circle {
+    --acodink-form-icon: url("acodink/icons/circle-help.svg");
+    --acodink-form-color: #60A5FA;
+}
+
+.pictofixedwidth.fa-project-diagram {
+    --acodink-form-icon: url("acodink/icons/folder-kanban.svg");
+}
+
+.pictofixedwidth.fa-truck-loading {
+    --acodink-form-icon: url("acodink/icons/truck.svg");
+}
+
+.pictofixedwidth.fa-file-pdf {
+    --acodink-form-icon: url("acodink/icons/file-text.svg");
+}
+
+.pictofixedwidth.fa-dollar-sign,
+.pictofixedwidth.fa-euro-sign {
+    --acodink-form-icon: url("acodink/icons/coins.svg");
+}
+
+span.fa-plus-circle {
+    --acodink-form-icon: url("acodink/icons/circle-plus.svg");
+}
+
+/* 02. Lucide SVG renderer */
+
+.pictofixedwidth:is(
+    .fa-building,
+    .fa-calendar-alt,
+    .fa-money-check-alt,
+    .fa-university,
+    .fa-question,
+    .fa-question-circle,
+    .fa-project-diagram,
+    .fa-truck-loading,
+    .fa-file-pdf,
+    .fa-dollar-sign,
+    .fa-euro-sign
+)::before,
+span.fa-plus-circle::before {
+    content: "";
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    background-color: var(
+        --acodink-form-color,
+        #34D399
+    );
+
+    mask-image: var(--acodink-form-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    vertical-align: middle;
+}
+
+/* 03. Interactive states */
+
+a:hover span.fa-plus-circle::before {
+    background-color: #6EE7B7;
+}
+
+/* END - ACODINK Form Icon System */

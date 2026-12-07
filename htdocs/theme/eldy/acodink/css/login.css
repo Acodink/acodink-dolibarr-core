@@ -1,0 +1,479 @@
+/* ==========================================================
+   ACODINK BUSINESS SUITE
+   ACODINK Dark - Login Design System
+   ========================================================== */
+
+
+/* ==========================================================
+   01. DESIGN TOKENS
+   ========================================================== */
+
+.bodylogin {
+    --login-bg: #101418;
+    --login-surface: #1B222A;
+    --login-border: #2B343E;
+    --login-input-border: #45515E;
+    --login-primary: #34D399;
+    --login-primary-hover: #6EE7B7;
+    --login-text: #E8EDF3;
+    --login-muted: #9BA8B7;
+    --login-danger: #F87171;
+
+    background-color: var(--login-bg);
+    color: var(--login-text);
+    color-scheme: dark;
+}
+
+
+/* ==========================================================
+   02. PAGE BACKGROUND
+   ========================================================== */
+
+.bodylogin .login_center {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(52, 211, 153, 0.09),
+            transparent 55%
+        ),
+        #101418 !important;
+}
+
+.bodylogin .login_vertical_align {
+    padding: 40px 20px;
+}
+
+.bodylogin form#login {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   03. APPLICATION TITLE
+   ========================================================== */
+
+.bodylogin .login_table_title {
+    margin: 0 auto 24px;
+    padding: 0;
+    color: var(--login-text) !important;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+.bodylogin .login_table_title a {
+    text-decoration: none;
+}
+
+
+/* ==========================================================
+   04. LOGIN CARD
+   ========================================================== */
+
+.bodylogin .login_table {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px;
+
+    background: var(--login-surface);
+    border: 1px solid var(--login-border);
+    border-radius: 20px;
+
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.bodylogin #login_line1 {
+    width: 100%;
+}
+
+.bodylogin #login_line1 > br {
+    display: none;
+}
+
+
+/* ==========================================================
+   05. BRAND AND LOGO
+   ========================================================== */
+
+.bodylogin div#login_left {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0 auto 28px;
+    padding: 0;
+    text-align: center;
+}
+
+.bodylogin #img_logo {
+    width: auto;
+    max-width: 220px;
+    max-height: 100px;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+
+/* ==========================================================
+   06. FORM CONTAINER
+   ========================================================== */
+
+.bodylogin div#login_right {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bodylogin .login_table label {
+    color: var(--login-text);
+    text-shadow: none;
+}
+
+.bodylogin .login_table .trinputlogin {
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+
+.bodylogin .login_table .tdinputlogin {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+}
+
+
+/* ==========================================================
+   07. INPUT FIELDS
+   ========================================================== */
+
+.bodylogin .login_table input#username,
+.bodylogin .login_table input#password {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 50px;
+
+    margin: 0;
+    padding: 12px 42px;
+
+    background: var(--login-bg);
+    color: var(--login-text);
+    border: 1px solid var(--login-input-border);
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.bodylogin .login_table input::placeholder {
+    color: var(--login-muted);
+    opacity: 1;
+}
+
+.bodylogin .login_table input#username:focus,
+.bodylogin .login_table input#password:focus,
+.bodylogin .login_table input#securitycode:focus {
+    border-color: var(--login-primary);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+}
+
+
+/* ==========================================================
+   08. INPUT ICONS
+   ========================================================== */
+
+.bodylogin .login_table .tdinputlogin > .fa-user,
+.bodylogin .login_table .tdinputlogin > .fa-key {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    z-index: 1;
+
+    width: 16px;
+    padding: 0;
+
+    color: var(--login-primary);
+    font-size: 15px;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+
+/* ==========================================================
+   09. PASSWORD VISIBILITY
+   ========================================================== */
+
+.bodylogin .login_table #tdpasswordlogin #togglepassword {
+    top: 50%;
+    right: 10px;
+    padding: 6px;
+
+    background: transparent;
+    color: var(--login-muted);
+    border: 0;
+    opacity: 1;
+
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.bodylogin #togglepassword .fa::before {
+    visibility: visible;
+}
+
+.bodylogin #togglepassword:hover {
+    color: var(--login-primary);
+}
+
+
+/* ==========================================================
+   10. LOGIN BUTTON
+   ========================================================== */
+
+.bodylogin #login-submit-wrapper {
+    margin-top: 4px;
+}
+
+.bodylogin #login_line2 > br:first-child {
+    display: none;
+}
+
+.bodylogin input.butActionLogin {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 20px;
+
+    background: var(--login-primary);
+    color: #101418;
+    border: 1px solid var(--login-primary);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: none;
+
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease;
+}
+
+.bodylogin input.butActionLogin:hover {
+    background: var(--login-primary-hover);
+    border-color: var(--login-primary-hover);
+    color: #101418;
+}
+
+
+/* ==========================================================
+   11. RECOVERY AND SUPPORT LINKS
+   ========================================================== */
+
+.bodylogin a.alogin,
+.bodylogin a.aloginpasswordforgotten,
+.bodylogin a.aloginhelp {
+    color: var(--login-primary);
+    font-size: 13px;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+.bodylogin a.alogin:hover {
+    color: var(--login-primary-hover);
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   12. EXTERNAL AUTHENTICATION
+   ========================================================== */
+
+.bodylogin .loginbuttonexternal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+
+    background: var(--login-bg);
+    color: var(--login-text);
+    border: 1px solid var(--login-input-border);
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   13. ERROR MESSAGES
+   ========================================================== */
+
+.bodylogin .login_main_message {
+    max-width: 440px;
+    margin: 20px auto;
+}
+
+.bodylogin .login_main_message .error {
+    padding: 14px;
+    background: rgba(248, 113, 113, 0.08);
+    color: var(--login-danger);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 10px;
+}
+
+.bodylogin .login_main_home {
+    margin: 24px auto;
+    color: var(--login-muted);
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   14. KEYBOARD ACCESSIBILITY
+   ========================================================== */
+
+.bodylogin a:focus-visible,
+.bodylogin button:focus-visible,
+.bodylogin input[type="submit"]:focus-visible {
+    outline: 2px solid var(--login-primary);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   15. RESPONSIVE DESIGN
+   ========================================================== */
+
+@media screen and (max-width: 600px) {
+
+    .bodylogin .login_vertical_align {
+        padding: 24px 16px;
+    }
+
+    .bodylogin .login_table {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .bodylogin .login_table_title {
+        font-size: 18px;
+    }
+
+    .bodylogin div#login_left,
+    .bodylogin div#login_right {
+        width: 100%;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    .bodylogin #img_logo {
+        max-width: 180px;
+    }
+
+    .bodylogin .login_table input#username,
+    .bodylogin .login_table input#password {
+        font-size: 16px;
+    }
+}
+
+
+/* ==========================================================
+   16. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bodylogin input,
+    .bodylogin button,
+    .bodylogin a {
+        transition: none;
+    }
+}
+/* ==========================================================
+   18. CORPORATE BRAND HEADING
+   ========================================================== */
+
+.bodylogin .acodink-login-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.bodylogin .acodink-login-heading h1 {
+    margin: 0 0 8px;
+    color: #E8EDF3;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.bodylogin .acodink-login-heading p {
+    margin: 0;
+    color: #9BA8B7;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* ==========================================================
+   19. CORPORATE WELCOME
+   ========================================================== */
+
+.bodylogin .acodink-login-welcome {
+    width: 100%;
+    text-align: center;
+    padding: 8px 0 12px;
+}
+
+.bodylogin .acodink-login-welcome h2 {
+    color: #E8EDF3;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.bodylogin .acodink-login-welcome p {
+    color: #9BA8B7;
+    font-size: 13px;
+    margin: 0;
+}
+/* ==========================================================
+   END - ACODINK LOGIN DESIGN SYSTEM
+   ========================================================== */
+
+
+   /* ==========================================================
+   17. RECOVERY LINK CONTRAST
+   ========================================================== */
+
+.bodylogin a.alogin.aloginpasswordforgotten {
+    color: var(--login-primary) !important;
+    opacity: 1;
+    font-weight: 500;
+}
+
+.bodylogin a.alogin.aloginpasswordforgotten:hover {
+    color: var(--login-primary-hover) !important;
+    text-decoration: underline;
+}

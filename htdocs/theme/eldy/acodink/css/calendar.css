@@ -1,0 +1,520 @@
+
+/* ==========================================================
+   ACODINK BUSINESS SUITE
+   Calendar Design System
+   Version: 1.6.2
+   ========================================================== */
+
+/* ==========================================================
+   01. DESIGN TOKENS
+   ========================================================== */
+
+.cal_pannel {
+    --calendar-bg: #151A20;
+    --calendar-cell: #1B222A;
+    --calendar-border: #2B343E;
+    --calendar-text: #E8EDF3;
+    --calendar-muted: #9BA8B7;
+    --calendar-accent: #34D399;
+    --calendar-selected: #19392F;
+    --calendar-hover: #242D36;
+    --calendar-radius: 8px;
+}
+
+/* ==========================================================
+   02. CALENDAR STRUCTURE
+   ========================================================== */
+
+table.cal_month {
+    background: var(--calendar-bg);
+    border: 1px solid var(--calendar-border);
+    border-radius: 10px;
+    border-spacing: 0;
+    border-collapse: separate;
+}
+
+/* Neutralize native row borders */
+
+.cal_month > tbody > tr {
+    border-color: var(--calendar-border);
+}
+
+/* Day headings */
+
+.cal_month > tbody > tr.liste_titre > td {
+    background: var(--calendar-bg);
+    color: var(--calendar-text);
+    border-color: var(--calendar-border) !important;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    padding: 14px 8px !important;
+}
+
+/* Week numbers */
+
+.cal_month .weeknumber {
+    background: var(--calendar-bg);
+    color: var(--calendar-muted);
+    border-color: var(--calendar-border) !important;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ==========================================================
+   03. CALENDAR CELLS
+   ========================================================== */
+
+.cal_month td.cal_current_month,
+.cal_month td.cal_current_month_right,
+.cal_month td.cal_other_month,
+.cal_month td.cal_other_month_right,
+.cal_month td.cal_today {
+    background: var(--calendar-cell) !important;
+    border: 0;
+    border-right: 1px solid var(--calendar-border) !important;
+    border-bottom: 1px solid var(--calendar-border) !important;
+
+    color: var(--calendar-text);
+    transition: background-color 150ms ease;
+}
+
+/* Days outside the selected month */
+
+.cal_month td.cal_other_month,
+.cal_month td.cal_other_month_right {
+    background: var(--calendar-bg) !important;
+}
+
+/* Current day */
+
+.cal_month td.cal_today {
+    background: var(--calendar-selected) !important;
+    box-shadow: inset 0 0 0 1px var(--calendar-accent);
+}
+
+/* Interactive cells */
+
+.cal_month td.cal_current_month:not(.cal_today):hover,
+.cal_month td.cal_current_month_right:not(.cal_today):hover,
+.cal_month td.cal_other_month:not(.cal_today):hover,
+.cal_month td.cal_other_month_right:not(.cal_today):hover {
+    background: var(--calendar-hover) !important;
+}
+
+/* ==========================================================
+   04. DAY HEADER
+   ========================================================== */
+
+.cal_month .dayevent {
+    background: transparent;
+}
+
+.cal_month .dayevent > .tagtr:first-child > .tagtd {
+    padding: 9px !important;
+}
+
+/* Day numbers */
+
+.cal_month .dayevent-aday {
+    color: var(--calendar-text) !important;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Adjacent months */
+
+.cal_month .cal_other_month .dayevent-aday,
+.cal_month .cal_other_month_right .dayevent-aday {
+    color: var(--calendar-muted) !important;
+}
+
+.cal_month .dayevent-aday:hover {
+    color: var(--calendar-accent) !important;
+}
+
+/* Current day badge */
+
+.cal_month .cal_today .badgeliketopmenu {
+    background: var(--calendar-accent);
+    color: #101418;
+
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   05. ADD EVENT CONTROL
+   ========================================================== */
+
+.cal_month .cursoradd {
+    color: var(--calendar-accent) !important;
+    opacity: 0.85;
+}
+
+.cal_month .cursoradd::before,
+.cal_month .cursoradd > span,
+.cal_month .cursoradd > i {
+    color: var(--calendar-accent) !important;
+}
+
+.cal_month .cursoradd:hover {
+    opacity: 1;
+}
+
+/* ==========================================================
+   06. EVENT CARDS
+   ========================================================== */
+
+.cal_month .agendacell {
+    background: transparent;
+    padding: 3px;
+}
+
+.cal_month .event {
+    margin: 4px 3px;
+}
+
+/*
+ * Preserve original event and user border colors.
+ * Override native inline backgrounds.
+ */
+
+.cal_month table.cal_event {
+    background: var(--calendar-hover) !important;
+    color: var(--calendar-text);
+
+    border-radius: var(--calendar-radius);
+    border-collapse: separate;
+    border-spacing: 0;
+
+    box-shadow: none;
+    transition: box-shadow 150ms ease;
+}
+
+.cal_month table.cal_event td {
+    background: transparent !important;
+    color: var(--calendar-text);
+
+    border-color: transparent;
+    padding: 6px !important;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Event links */
+
+.cal_month table.cal_event a {
+    color: var(--calendar-text);
+    text-decoration: none;
+}
+
+.cal_month table.cal_event a:hover {
+    color: var(--calendar-accent);
+}
+
+/* Personal events */
+
+.cal_month .family_mytasks table.cal_event {
+    background: var(--calendar-selected) !important;
+}
+
+/* Event hover */
+
+.cal_month table.cal_event:hover {
+    box-shadow: 0 0 0 1px var(--calendar-accent);
+}
+
+/* ==========================================================
+   07. ACCESSIBILITY
+   ========================================================== */
+
+.cal_month a:focus-visible,
+.cal_month .cursoradd:focus-visible {
+    outline: 2px solid var(--calendar-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .cal_month td,
+    .cal_month table.cal_event {
+        transition: none;
+    }
+}
+/* ==========================================================
+   08. NATIVE CALENDAR BORDER NORMALIZATION
+   ACODINK Dark v1.6.2
+   ========================================================== */
+
+/* Normalize calendar grid */
+
+table.cal_month,
+table.cal_month > tbody > tr,
+table.cal_month > tbody > tr > td {
+    border-color: var(--calendar-border, #2B343E) !important;
+}
+
+/* Native calendar cell variants */
+
+.cal_month td.cal_current_month_peruserleft,
+.cal_month td.cal_current_month_oneday,
+.cal_month td.cal_other_month_peruserleft,
+.cal_month td.cal_today_peruser,
+.cal_month td.cal_today_peruser_peruserleft,
+.cal_month td.cal_today_peruser_impair {
+    background-color: var(--calendar-cell, #1B222A) !important;
+    border-color: var(--calendar-border, #2B343E) !important;
+    color: var(--calendar-text, #E8EDF3);
+}
+
+/* Adjacent month */
+
+.cal_month td.cal_other_month_peruserleft {
+    background-color: var(--calendar-bg, #151A20) !important;
+}
+
+/* Current day in user views */
+
+.cal_month td.cal_today_peruser,
+.cal_month td.cal_today_peruser_peruserleft,
+.cal_month td.cal_today_peruser_impair {
+    background-color: var(--calendar-selected, #19392F) !important;
+}
+
+/* User column separators */
+
+.cal_month td.cal_current_month_peruserleft,
+.cal_month td.cal_other_month_peruserleft,
+.cal_month td.cal_today_peruser_peruserleft {
+    border-left: 2px solid #45515E !important;
+}
+
+/* Week number contrast */
+
+.cal_month .weeknumber {
+    color: #9BA8B7 !important;
+}
+/* ==========================================================
+   END - ACODINK CALENDAR DESIGN SYSTEM
+   ========================================================== */
+/* ==========================================================
+   07. CALENDAR NAVIGATION
+   ACODINK Dark v1.6.3
+   ========================================================== */
+
+/* 07.01 - Icon mapping */
+
+.navmode a[href*="mode=show_list"] {
+    --calendar-nav-icon: url("acodink/icons/list.svg");
+}
+
+.navmode a[href*="mode=show_month"] {
+    --calendar-nav-icon: url("acodink/icons/calendar-days.svg");
+}
+
+.navmode a[href*="mode=show_week"] {
+    --calendar-nav-icon: url("acodink/icons/calendar-range.svg");
+}
+
+.navmode a[href*="mode=show_day"] {
+    --calendar-nav-icon: url("acodink/icons/calendar.svg");
+}
+
+.navmode a[href*="mode=show_peruser"] {
+    --calendar-nav-icon: url("acodink/icons/users.svg");
+}
+
+/* 07.02 - Navigation container */
+
+.navmode {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: #151A20;
+    border: 1px solid #2B343E;
+    border-radius: 10px;
+}
+
+/* 07.03 - Navigation buttons */
+
+.navmode .btnTitle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-width: 78px;
+    min-height: 48px;
+    padding: 6px 8px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    color: #9BA8B7;
+    text-decoration: none;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+/* 07.04 - Hide mapped native icons */
+
+.navmode a:is(
+    [href*="mode=show_list"],
+    [href*="mode=show_month"],
+    [href*="mode=show_week"],
+    [href*="mode=show_day"],
+    [href*="mode=show_peruser"]
+) .pictoactionview {
+    display: none;
+}
+
+/* 07.05 - Lucide SVG renderer */
+
+.navmode a:is(
+    [href*="mode=show_list"],
+    [href*="mode=show_month"],
+    [href*="mode=show_week"],
+    [href*="mode=show_day"],
+    [href*="mode=show_peruser"]
+)::before {
+    content: "";
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    background-color: #34D399;
+
+    mask-image: var(--calendar-nav-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* 07.06 - Navigation labels */
+
+.navmode .btnTitle-label {
+    color: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    width: auto;
+}
+
+/* 07.07 - Hover and selected states */
+
+.navmode .btnTitle:hover {
+    background: #242D36;
+    color: #E8EDF3;
+}
+
+.navmode .btnTitleSelected {
+    background: #19392F;
+    border-color: #34D399;
+    color: #34D399;
+}
+
+/* 07.08 - Keyboard accessibility */
+
+.navmode .btnTitle:focus-visible {
+    outline: 2px solid #34D399;
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   08. QUICK EVENT CREATION
+   ========================================================== */
+
+/* 08.01 - Add event button */
+
+.cal_month a.cursoradd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 5px;
+    color: #34D399;
+    opacity: 0.85;
+}
+
+/* 08.02 - Hide original icon */
+
+.cal_month a.cursoradd > img,
+.cal_month a.cursoradd > span,
+.cal_month a.cursoradd > i {
+    display: none;
+}
+
+/* 08.03 - Lucide plus icon */
+
+.cal_month a.cursoradd::before {
+    content: "";
+    display: block;
+
+    width: 15px;
+    height: 15px;
+
+    background-color: #34D399;
+
+    mask-image: url("acodink/icons/plus.svg");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* 08.04 - Interactive state */
+
+.cal_month a.cursoradd:hover {
+    background: #19392F;
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   09. RESPONSIVE NAVIGATION
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    .navmode {
+        gap: 2px;
+    }
+
+    .navmode .btnTitle {
+        min-width: 34px;
+        min-height: 34px;
+        padding: 5px;
+    }
+
+    .navmode .btnTitle::before {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navmode .btnTitle {
+        transition: none;
+    }
+}

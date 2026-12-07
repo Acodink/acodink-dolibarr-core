@@ -153,9 +153,12 @@ $arrayofjs = array(
 	'/core/js/dst.js'.(empty($conf->dol_use_jmobile) ? '' : '?version='.urlencode(DOL_VERSION))
 );
 
-// We display application title
-$application = constant('DOL_APPLICATION_TITLE');
-$applicationcustom = getDolGlobalString('MAIN_APPLICATION_TITLE');
+// ACODINK - Corporate application identity
+$application = 'ACODINK Business Suite';
+$applicationcustom = getDolGlobalString(
+    'MAIN_APPLICATION_TITLE',
+    'ACODINK Business Suite'
+);
 if ($applicationcustom) {
 	$application = (preg_match('/^\+/', $applicationcustom) ? $application : '').$applicationcustom;
 }
@@ -267,17 +270,13 @@ if (!getDolGlobalString('ADD_UNSPLASH_LOGIN_BACKGROUND')) {
 
 
 
-<!-- Title with version -->
-<div class="login_table_title center" tabindex="-1" title="<?php echo dolPrintHTMLForAttribute($title); ?>">
-<?php
-if ($disablenofollow) {
-	echo '<a class="login_table_title" tabindex="-1" href="https://www.dolibarr.org" target="_blank" rel="noopener noreferrer external">';
-}
-echo dolPrintHTML($title);
-if ($disablenofollow) {
-	echo '</a>';
-}
-?>
+<!-- ACODINK - Corporate login heading -->
+<div class="acodink-login-heading">
+
+    <h1>ACODINK Business Suite</h1>
+
+    <p>Tu empresa. Una sola plataforma.</p>
+
 </div>
 
 
@@ -286,10 +285,11 @@ if ($disablenofollow) {
 
 <div id="login_line1">
 
-<div id="login_left">
-<img alt="" src="<?php echo $urllogo; ?>" id="img_logo" />
+<!-- ACODINK - Corporate welcome -->
+<div id="login_left" class="acodink-login-welcome">
+    <h2>Bienvenido</h2>
+    <p>Accede a tu espacio de trabajo.</p>
 </div>
-
 <br>
 
 <div id="login_right">
