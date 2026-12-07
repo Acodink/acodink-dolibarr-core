@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "default": "general",
+  "categories": [
+    {
+      "id": "general",
+      "rate": 16
+    },
+    {
+      "id": "border",
+      "rate": 8,
+      "requires_eligibility": true
+    },
+    {
+      "id": "zero",
+      "rate": 0
+    },
+    {
+      "id": "exempt",
+      "rate": null
+    },
+    {
+      "id": "not_subject",
+      "rate": null
+    }
+  ]
+}

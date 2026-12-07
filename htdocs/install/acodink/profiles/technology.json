@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "technology",
+  "extends": "base",
+  "modules": [
+    "modProjet",
+    "modContrat",
+    "modTicket",
+    "modKnowledgeManagement",
+    "modFicheinter",
+    "modMultiCurrency"
+  ]
+}

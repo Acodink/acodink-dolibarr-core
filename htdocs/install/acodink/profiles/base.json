@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "base",
+  "extends": null,
+  "modules": [
+    "modUser",
+    "modSociete",
+    "modProduct",
+    "modService",
+    "modPropale",
+    "modCommande",
+    "modFacture",
+    "modBanque",
+    "modAgenda",
+    "modECM",
+    "modCategorie",
+    "modImport",
+    "modExport"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "industry",
+  "extends": "base",
+  "modules": [
+    "modBom",
+    "modMrp",
+    "modWorkstation",
+    "modStock",
+    "modProductBatch",
+    "modReception",
+    "modExpedition",
+    "modMargin"
+  ]
+}

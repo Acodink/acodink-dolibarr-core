@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "distribution",
+  "extends": "base",
+  "modules": [
+    "modStock",
+    "modStockTransfer",
+    "modReception",
+    "modExpedition",
+    "modProductBatch",
+    "modBarcode",
+    "modMargin"
+  ]
+}

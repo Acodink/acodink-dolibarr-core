@@ -1,0 +1,1 @@
+ACODINK Smart Installer v2.0 - borrador declarativo. No ejecuta cambios en BD. Proveedores pendientes de seleccionar; perfiles y dependencias pendientes de validacion. Los impuestos son categorias conceptuales, no registros fiscales ni CFDI. No aplicar automaticamente el estimulo fronterizo.

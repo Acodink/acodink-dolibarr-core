@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "retail",
+  "extends": "base",
+  "modules": [
+    "modTakePos",
+    "modStock",
+    "modBarcode",
+    "modReception",
+    "modExpedition",
+    "modMargin"
+  ]
+}

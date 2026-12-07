@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "maintenance",
+  "extends": "base",
+  "modules": [
+    "modFicheinter",
+    "modContrat",
+    "modStock",
+    "modTicket",
+    "modResource",
+    "modProjet"
+  ]
+}

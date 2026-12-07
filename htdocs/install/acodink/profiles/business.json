@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "business",
+  "extends": "base",
+  "modules": [
+    "modProjet",
+    "modStock",
+    "modMargin",
+    "modContrat",
+    "modExpenseReport"
+  ]
+}

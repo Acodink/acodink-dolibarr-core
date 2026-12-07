@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "services",
+  "extends": "base",
+  "modules": [
+    "modProjet",
+    "modContrat",
+    "modFicheinter",
+    "modTicket",
+    "modExpenseReport"
+  ]
+}
