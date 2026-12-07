@@ -178,6 +178,19 @@ $acodinkSmartInstall = (
  *	Actions
  */
 
+// ACODINK - Reject invalid interactive requests before processing credentials.
+$acodinkLock = null;
+if ($acodinkSmartInstall) {
+    require_once __DIR__.'/acodink/lib/security.lib.php';
+    try {
+        acodinkAssertInstallerUnlocked();
+        acodinkValidateInstallerToken();
+    } catch (Throwable $e) {
+        error_log('ACODINK: interactive installation request rejected.');
+        acodinkRejectInstallerRequest();
+    }
+}
+
 // If install, check password and password_verification used to create admin account
 if ($action == "set") {		// Test on permissions not required here
 	if ($pass != $pass_verif) {
@@ -349,6 +362,9 @@ if ($acodinkSmartInstall) {
             );
         }
 
+        $acodinkLock = acodinkAcquireInstallerLock($db, (string) $conf->db->type, (string) $conf->db->name);
+        acodinkAssertInstallerUnlocked();
+
         // Verify existing users.
         $sql = "SELECT COUNT(*) AS total";
         $sql .= " FROM ".MAIN_DB_PREFIX."user";
@@ -374,7 +390,7 @@ if ($acodinkSmartInstall) {
         $sql = "SELECT COUNT(*) AS total";
         $sql .= " FROM ".MAIN_DB_PREFIX."const";
         $sql .= " WHERE ".$db->decrypt('name');
-        $sql .= " = 'MAIN_NOT_INSTALLED'";
+        $sql .= " = 'MAIN_NOT_INSTALLED' AND entity = 0";
 
         $resql = $db->query($sql);
 
@@ -422,7 +438,13 @@ if ($action == "set") {
 		include_once DOL_DOCUMENT_ROOT."/core/modules/".$file;
 		$objMod = new $modName($db);
 		$result = $objMod->init();
-		if (!$result) {
+		if ($acodinkSmartInstall && (!is_numeric($result) || (int) $result <= 0)) {
+            $db->close();
+            print '<div class="error">No se pudo inicializar el módulo de usuarios.</div>';
+            pFooter(1, $setuplang);
+            exit;
+        }
+        if (!$result) {
 			print "ERROR: failed to init module file = ".$file;
 		}
 
@@ -794,6 +816,15 @@ if (!empty($tmparray)) {
 		dol_print_error(null, 'step5.php: unknown choice of action');
 	}
 
+    // Release only after all database work has finished. Closing the connection
+    // also releases MySQL named locks, including on early error paths.
+    if ($acodinkLock !== null && (int) $db->transaction_opened === 0) {
+        try {
+            acodinkReleaseInstallerLock($db, $acodinkLock);
+        } catch (Throwable $e) {
+            error_log('ACODINK: explicit installer lock release failed; closing connection.');
+        }
+    }
 	$db->close();
 }
 

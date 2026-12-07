@@ -73,7 +73,23 @@ $ok = 0;
  *	View
  */
 
+// ACODINK - Issue the token before rendering any HTML.
+$acodinkToken = null;
+if (PHP_SAPI !== 'cli' && !$useforcedwizard) {
+    require_once __DIR__.'/acodink/lib/security.lib.php';
+    try {
+        $acodinkToken = acodinkIssueInstallerToken();
+    } catch (Throwable $e) {
+        error_log('ACODINK: installer session initialization failed.');
+        acodinkRejectInstallerRequest();
+    }
+}
+
 pHeader($langs->trans("DolibarrSetup").' - '.$langs->trans("AdminAccountCreation"), "step5");
+
+if ($acodinkToken !== null) {
+    print '<input type="hidden" name="acodink_csrf" value="'.htmlspecialchars($acodinkToken, ENT_QUOTES, 'UTF-8').'">';
+}
 
 // Test if we can run a first install process
 if (!is_writable($conffile)) {
